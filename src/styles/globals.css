@@ -1,0 +1,356 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens "Denyut Data" (SPEC bagian 5).
+ * Alasan palet: satu keluarga hijau kesehatan + teal sebagai aksen tunggal.
+ * Warna status (ok/held/fail) hanya dipakai untuk makna status, seperti kode triase.
+ */
+:root {
+  --green-950: #022c22;
+  --green-900: #052e25;
+  --green-800: #064e3b;
+  --green-700: #047857;
+  --green-600: #059669;
+  --green-500: #10b981;
+  --green-400: #34d399;
+  --mint-300: #6ee7b7;
+  --mint-100: #d1fae5;
+  --mint-50: #ecfdf5;
+  --teal-500: #14b8a6;
+  --paper: #f7fbf9;
+  --ink: #0b2a22;
+  --ink-muted: #46655c;
+  --line: #dcefe6;
+  --status-ok: #16a34a;
+  --status-held: #d97706;
+  --status-fail: #dc2626;
+
+  --grad-primary: linear-gradient(135deg, #10b981 0%, #059669 55%, #047857 100%);
+  --grad-text: linear-gradient(90deg, #059669, #10b981 50%, #14b8a6);
+  --grad-deep: linear-gradient(135deg, #022c22, #064e3b 55%, #047857);
+  --glow: radial-gradient(closest-side, rgb(16 185 129 / 0.35), rgb(16 185 129 / 0));
+
+  --shadow-soft: 0 20px 50px -20px rgb(6 78 59 / 0.25);
+  --shadow-lift: 0 30px 70px -28px rgb(6 78 59 / 0.35);
+
+  --header-h: 64px;
+}
+
+@theme inline {
+  --color-green-950: var(--green-950);
+  --color-green-900: var(--green-900);
+  --color-green-800: var(--green-800);
+  --color-green-700: var(--green-700);
+  --color-green-600: var(--green-600);
+  --color-green-500: var(--green-500);
+  --color-green-400: var(--green-400);
+  --color-mint-300: var(--mint-300);
+  --color-mint-100: var(--mint-100);
+  --color-mint-50: var(--mint-50);
+  --color-teal-500: var(--teal-500);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-status-ok: var(--status-ok);
+  --color-status-held: var(--status-held);
+  --color-status-fail: var(--status-fail);
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-control: 12px;
+  --radius-card: 20px;
+  --radius-panel: 28px;
+
+  --shadow-soft: var(--shadow-soft);
+  --shadow-lift: var(--shadow-lift);
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-h) + 16px);
+    background: var(--paper);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    color: var(--ink);
+    background: var(--paper);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      font-size: 1.0625rem;
+    }
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    color: var(--green-900);
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* R-39: semua kontrol yang bisa dipakai menunjukkan kursor tangan. */
+  a[href],
+  button:not(:disabled),
+  summary,
+  select,
+  label[for],
+  [role="tab"],
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  /* Fokus: cincin hijau 2px dengan offset (SPEC 13). */
+  :focus-visible {
+    outline: 2px solid var(--green-600);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--mint-300);
+  }
+
+  ::selection {
+    background: var(--mint-100);
+    color: var(--green-900);
+  }
+}
+
+/* ---------- Tipografi ---------- */
+@utility text-h1 {
+  font-size: clamp(2.25rem, 1.6rem + 2.9vw, 3.75rem);
+  line-height: 1.06;
+  font-weight: 800;
+}
+
+@utility text-h2 {
+  font-size: clamp(1.75rem, 1.35rem + 1.7vw, 2.75rem);
+  line-height: 1.12;
+  font-weight: 800;
+}
+
+@utility text-h3 {
+  font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+/* Satu frasa per section boleh memakai gradasi teks (SPEC 5.1). */
+@utility grad-text {
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-grad-deep {
+  background: var(--grad-deep);
+}
+
+@utility bg-grad-primary {
+  background: var(--grad-primary);
+}
+
+@utility measure {
+  max-width: 65ch;
+}
+
+/* ---------- Kertas EKG ----------
+ * Alasan (R-07): grid ini adalah kertas rekam jantung, bagian dari metafora
+ * "Denyut Data", bukan dekorasi blueprint. Kotak kecil 4px + kotak besar 20px.
+ */
+@utility ecg-paper {
+  background-image:
+    linear-gradient(rgb(16 185 129 / 0.11) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(16 185 129 / 0.11) 1px, transparent 1px),
+    linear-gradient(rgb(16 185 129 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(16 185 129 / 0.05) 1px, transparent 1px);
+  background-size:
+    20px 20px,
+    20px 20px,
+    4px 4px,
+    4px 4px;
+  background-position: -1px -1px;
+}
+
+@utility ecg-paper-dark {
+  background-image:
+    linear-gradient(rgb(110 231 183 / 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(110 231 183 / 0.1) 1px, transparent 1px),
+    linear-gradient(rgb(110 231 183 / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(110 231 183 / 0.04) 1px, transparent 1px);
+  background-size:
+    20px 20px,
+    20px 20px,
+    4px 4px,
+    4px 4px;
+  background-position: -1px -1px;
+}
+
+/* Memudarkan tekstur ke tepi agar tidak terasa seperti kotak penuh. */
+@utility ecg-fade {
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 40%, transparent 100%);
+}
+
+/* ---------- Denyut (PulseLine) ----------
+ * Garis digambar sekali saat masuk layar (data-beat="on"), lalu diam.
+ * Tanpa JS, garis langsung tampil utuh (progressive enhancement).
+ */
+[data-beat="armed"] .beat-seg {
+  transform: scaleX(0);
+}
+[data-beat="armed"] .beat-path {
+  stroke-dashoffset: 1;
+}
+[data-beat="armed"] .beat-spark {
+  opacity: 0;
+}
+
+[data-beat="on"] .beat-seg {
+  transform: scaleX(1);
+  transition: transform 420ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+[data-beat="on"] .beat-seg-end {
+  transition-delay: 760ms;
+}
+[data-beat="on"] .beat-path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 520ms cubic-bezier(0.4, 0, 0.2, 1) 300ms;
+}
+[data-beat="on"] .beat-spark {
+  animation: spark 900ms ease-out 360ms 1 both;
+}
+
+.beat-path {
+  stroke-dasharray: 1;
+}
+
+@keyframes spark {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 1.12;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---------- Simpul (Knot) ----------
+ * Cincin berdenyut 3 kali lalu berhenti (R-39: gerak > 5 detik butuh tombol jeda,
+ * jadi denyut dibatasi, bukan tanpa akhir).
+ */
+@keyframes knot-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.knot-ring {
+  animation: knot-ring 1.5s cubic-bezier(0.2, 0.6, 0.3, 1) 3;
+}
+
+/* ---------- Bottom sheet ---------- */
+dialog.sheet {
+  margin: auto 0 0;
+  max-width: 100vw;
+  width: 100%;
+  max-height: 88dvh;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  transform: translateY(100%);
+  transition:
+    transform 320ms cubic-bezier(0.32, 0.72, 0, 1),
+    overlay 320ms allow-discrete,
+    display 320ms allow-discrete;
+}
+dialog.sheet[open] {
+  transform: translateY(0);
+}
+@starting-style {
+  dialog.sheet[open] {
+    transform: translateY(100%);
+  }
+}
+dialog.sheet::backdrop {
+  background: rgb(2 44 34 / 0);
+  transition:
+    background 320ms ease,
+    overlay 320ms allow-discrete,
+    display 320ms allow-discrete;
+}
+dialog.sheet[open]::backdrop {
+  background: rgb(2 44 34 / 0.45);
+}
+@starting-style {
+  dialog.sheet[open]::backdrop {
+    background: rgb(2 44 34 / 0);
+  }
+}
+
+/* ---------- Scrollbar tersembunyi untuk carousel ---------- */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  [data-beat] .beat-seg {
+    transform: none !important;
+  }
+  [data-beat] .beat-path {
+    stroke-dashoffset: 0 !important;
+  }
+  .knot-ring {
+    display: none;
+  }
+}
