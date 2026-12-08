@@ -1,31 +1,51 @@
 import { PulseLine } from "@/components/brand/PulseLine";
-import { Wristband } from "@/components/brand/Wristband";
-import { m1Note, m1Sections } from "@/content/placeholder";
+import { About } from "@/components/sections/About";
+import { Audience } from "@/components/sections/Audience";
+import { Benefits } from "@/components/sections/Benefits";
+import { Comparison } from "@/components/sections/Comparison";
+import { Demo } from "@/components/sections/Demo";
+import { Faq } from "@/components/sections/Faq";
+import { FinalCta } from "@/components/sections/FinalCta";
+import { Hero } from "@/components/sections/Hero";
+import { HowItWorks } from "@/components/sections/HowItWorks";
+import { Pioneer } from "@/components/sections/Pioneer";
+import { Problems } from "@/components/sections/Problems";
+import { Process } from "@/components/sections/Process";
+import { Regulation } from "@/components/sections/Regulation";
+import { Security } from "@/components/sections/Security";
+import { Container } from "@/components/ui/Container";
+import { JsonLd, faqJsonLd, serviceJsonLd } from "@/lib/seo";
+
+/** Pemisah garis denyut antar-section yang berlatar sama. */
+function Divider({ bg = "bg-paper" }: { bg?: string }) {
+  return (
+    <div aria-hidden="true" className={bg}>
+      <Container>
+        <PulseLine />
+      </Container>
+    </div>
+  );
+}
 
 export default function Home() {
   return (
     <>
-      {m1Sections.map((s, i) => (
-        <section
-          key={s.id}
-          id={s.id}
-          aria-labelledby={`${s.id}-title`}
-          className={`mx-auto max-w-[1200px] px-5 sm:px-6 ${i === 0 ? "pt-32 pb-16" : "py-16"}`}
-        >
-          {i > 0 && <PulseLine className="mb-12" />}
-          <Wristband>{`M1 · ${s.id}`}</Wristband>
-          {i === 0 ? (
-            <h1 id={`${s.id}-title`} className="text-h1 mt-5">
-              {s.title}
-            </h1>
-          ) : (
-            <h2 id={`${s.id}-title`} className="text-h2 mt-5">
-              {s.title}
-            </h2>
-          )}
-          <p className="mt-3 text-ink-muted">{m1Note}</p>
-        </section>
-      ))}
+      <JsonLd data={[serviceJsonLd(), faqJsonLd()]} />
+      <Hero />
+      <Audience />
+      <Problems />
+      <Regulation />
+      <HowItWorks />
+      <Demo />
+      <Benefits />
+      <Comparison />
+      <Divider bg="bg-white" />
+      <Security />
+      <Process />
+      <Pioneer />
+      <About />
+      <Faq />
+      <FinalCta />
     </>
   );
 }

@@ -12,7 +12,10 @@
     "typecheck": "tsc --noEmit",
     "icons": "node scripts/generate-icons.mjs",
     "test": "playwright test",
-    "test:install": "playwright install chromium"
+    "test:install": "playwright install chromium",
+    "images": "node scripts/optimize-images.mjs",
+    "lhci": "lhci autorun",
+    "lhci:desktop": "lhci autorun --config=lighthouserc.desktop.json"
   },
   "dependencies": {
     "lucide-react": "^1.89.0",
@@ -27,6 +30,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vercel/config": "^0.15.2",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "prettier": "^3.10.2",

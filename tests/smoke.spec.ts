@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { site } from "../src/config/site";
 
 const base = site.basePath;
-const pages = ["/"];
+const pages = ["/", "/kebijakan-privasi/", "/syarat-ketentuan/", "/terima-kasih/"];
 
 function trackConsole(page: Page) {
   const errors: string[] = [];
@@ -43,7 +43,11 @@ test("setiap CTA punya data-cta dan tujuan jangkar yang ada", async ({ page }) =
   await page.goto(`${base}/`);
   const ctas = await page
     .locator("[data-cta]")
-    .evaluateAll((els) => els.map((e) => ({ cta: e.getAttribute("data-cta"), href: e.getAttribute("href") })));
+    .evaluateAll((els) =>
+      els
+        .filter((e) => e.tagName === "A")
+        .map((e) => ({ cta: e.getAttribute("data-cta"), href: e.getAttribute("href") })),
+    );
   expect(ctas.length).toBeGreaterThan(0);
   for (const { cta, href } of ctas) {
     expect(cta, "data-cta kosong").toBeTruthy();

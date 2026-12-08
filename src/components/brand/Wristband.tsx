@@ -30,7 +30,7 @@ export function Wristband({ children, tone = "light", className = "", as: Tag = 
         <Knot size="sm" tone={dark ? "mint" : "green"} />
       </span>
       <span className="flex min-h-8 min-w-0 items-center px-3 py-1.5">
-        <span className="truncate pt-px">{children}</span>
+        <span className="pt-px leading-snug sm:truncate">{children}</span>
       </span>
     </Tag>
   );

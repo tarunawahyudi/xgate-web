@@ -17,9 +17,6 @@ const nextConfig: NextConfig = {
     // (AVIF + WebP, beberapa lebar). Static export tidak punya image server.
     unoptimized: true,
   },
-  env: {
-    NEXT_PUBLIC_BASE_PATH: site.basePath,
-  },
   turbopack: {
     rules: {
       "*.css": {

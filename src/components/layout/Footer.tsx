@@ -9,7 +9,7 @@ import { legalLinks, navLinks } from "@/content/nav";
 import { sectionHref, whatsappUrl } from "@/lib/links";
 
 const linkCls =
-  "inline-flex min-h-11 items-center text-[0.9375rem] font-medium text-ink transition-colors hover:text-green-700 md:min-h-9";
+  "inline-flex min-h-11 min-w-11 items-center text-[0.9375rem] font-medium text-ink transition-colors hover:text-green-700 md:min-h-9";
 
 export function Footer() {
   const year = new Date().getFullYear();

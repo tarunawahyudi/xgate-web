@@ -3,10 +3,12 @@ import { Instrument_Serif, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/g
 import { BeatObserver } from "@/components/brand/BeatObserver";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { Analytics } from "@/components/layout/Analytics";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 import { site } from "@/config/site";
 import { common } from "@/content/common";
+import { JsonLd, absoluteUrl, organizationJsonLd } from "@/lib/seo";
 import "@/styles/globals.css";
 
 /*
@@ -39,15 +41,43 @@ const jetbrains = JetBrains_Mono({
   variable: "--font-jetbrains",
 });
 
+const title = `Integrasi SATUSEHAT Tanpa Ganti SIMRS | ${site.productName} oleh ${site.parentBrand}`;
+const description =
+  "Kirim data SIMRS rumah sakit dan klinik ke SATUSEHAT secara otomatis, termasuk IGD dan rawat inap. Tanpa ganti SIMRS. Cek kepatuhan gratis.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
-  title: {
-    default: `Integrasi SATUSEHAT Tanpa Ganti SIMRS | ${site.productName}`,
-    template: `%s | ${site.productName} oleh ${site.parentBrand}`,
-  },
-  description:
-    "Kirim data SIMRS rumah sakit dan klinik ke SATUSEHAT secara otomatis, termasuk IGD dan rawat inap. Tanpa ganti SIMRS. Cek kepatuhan gratis.",
+  // Dengan garis miring akhir agar URL relatif (mis. OG image) tetap di bawah basePath.
+  metadataBase: new URL(`${site.url}/`),
+  title: { default: title, template: `%s | ${site.productName} oleh ${site.parentBrand}` },
+  description,
   applicationName: site.productName,
+  authors: [{ name: site.parentBrand, url: site.parentUrl }],
+  keywords: [
+    "integrasi SATUSEHAT",
+    "bridging SATUSEHAT",
+    "integrasi SIMRS SATUSEHAT",
+    "rekam medis elektronik SATUSEHAT",
+    "vendor integrasi SATUSEHAT",
+    "integrasi SATUSEHAT rumah sakit",
+    "integrasi SATUSEHAT klinik",
+    "kepatuhan SATUSEHAT",
+  ],
+  alternates: { canonical: absoluteUrl("/") },
+  openGraph: {
+    type: "website",
+    locale: site.locale,
+    url: absoluteUrl("/"),
+    siteName: `${site.productName} oleh ${site.parentBrand}`,
+    title,
+    description,
+  },
+  twitter: { card: "summary_large_image", title, description },
+  robots: { index: true, follow: true },
+  formatDetection: { telephone: false },
+  verification: {
+    google: site.googleSiteVerification || undefined,
+    other: site.bingSiteVerification ? { "msvalidate.01": site.bingSiteVerification } : undefined,
+  },
 };
 
 export const viewport: Viewport = {
@@ -75,6 +105,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <MobileActionBar />
         <WhatsAppFloat />
         <BeatObserver />
+        <Analytics />
+        <JsonLd data={organizationJsonLd()} />
       </body>
     </html>
   );

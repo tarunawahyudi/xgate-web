@@ -1,0 +1,59 @@
+import { routes, type VercelConfig } from "@vercel/config/v1";
+import { site } from "./src/config/site.ts";
+
+/**
+ * Konfigurasi Vercel. Situs berupa static export (out/) dari Next.js.
+ * - NEXT_PUBLIC_BASE_PATH kosong ("") = deploy di root domain/subdomain.
+ * - Default "/simpul": root domain dialihkan ke /simpul/.
+ * Header keamanan di sini karena `headers()` Next.js tidak berlaku untuk static export.
+ */
+const basePath = site.basePath;
+
+// Origin skrip analitik yang diizinkan CSP, mengikuti pilihan di site.analytics.
+const analyticsOrigin =
+  site.analytics.provider === "plausible"
+    ? "https://plausible.io"
+    : site.analytics.provider === "umami" && site.analytics.scriptSrc
+      ? new URL(site.analytics.scriptSrc).origin
+      : "";
+
+const csp = [
+  "default-src 'self'",
+  // Next.js menyisipkan skrip inline untuk hidrasi; analitik opsional.
+  `script-src 'self' 'unsafe-inline' ${analyticsOrigin}`.trim(),
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self'",
+  `connect-src 'self' https://api.web3forms.com https://formspree.io ${analyticsOrigin}`.trim(),
+  "frame-src https://www.youtube-nocookie.com",
+  "media-src 'self' https:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  "upgrade-insecure-requests",
+].join("; ");
+
+const config: VercelConfig = {
+  framework: "nextjs",
+  buildCommand: "npm run build",
+  trailingSlash: true,
+  redirects: basePath ? [{ source: "/", destination: `${basePath}/`, permanent: false }] : [],
+  // Crawler mencari robots.txt di root domain. Berlaku bila proyek ini memegang
+  // root domain; jika root domain milik situs lain, salin isinya ke sana (lihat README).
+  rewrites: basePath ? [{ source: "/robots.txt", destination: `${basePath}/robots.txt` }] : [],
+  headers: [
+    routes.header("/(.*)", [
+      { key: "Content-Security-Policy", value: csp },
+      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      { key: "X-Content-Type-Options", value: "nosniff" },
+      { key: "X-Frame-Options", value: "DENY" },
+      { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
+      { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+    ]),
+    // File OG tanpa ekstensi: tegaskan tipenya (nosniff aktif).
+    routes.header(`${basePath}/opengraph-image`, [{ key: "Content-Type", value: "image/png" }]),
+    routes.cacheControl(`${basePath}/images/(.*)`, { public: true, maxAge: "30 days" }),
+  ],
+};
+export default config;
