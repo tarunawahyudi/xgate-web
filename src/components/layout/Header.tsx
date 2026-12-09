@@ -16,12 +16,35 @@ import { sectionHref, whatsappUrl } from "@/lib/links";
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState<string | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Penanda section aktif (garis bawah di nav desktop, seperti mockup): section yang
+  // melewati garis 35% tinggi layar dianggap sedang dibaca. Di halaman lain tidak ada yang aktif.
+  useEffect(() => {
+    const targets = navLinks.map((l) => document.getElementById(l.id)).filter((el): el is HTMLElement => el !== null);
+    if (!targets.length) return;
+    const pick = () => {
+      const line = window.innerHeight * 0.35;
+      let current: string | null = null;
+      for (const el of targets) {
+        if (el.getBoundingClientRect().top <= line) current = el.id;
+      }
+      setActive(current);
+    };
+    pick();
+    window.addEventListener("scroll", pick, { passive: true });
+    window.addEventListener("resize", pick);
+    return () => {
+      window.removeEventListener("scroll", pick);
+      window.removeEventListener("resize", pick);
+    };
   }, []);
 
   return (
@@ -38,17 +61,29 @@ export function Header() {
         </Link>
 
         <nav aria-label="Navigasi utama" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
-            {navLinks.map((l) => (
-              <li key={l.id}>
-                <Link
-                  href={sectionHref(l.id)}
-                  className="inline-flex min-h-11 items-center rounded-full px-4 text-[0.9375rem] font-semibold text-ink transition-colors hover:bg-brand-50 hover:text-brand-700 active:bg-brand-100"
-                >
-                  {l.label}
-                </Link>
-              </li>
-            ))}
+          <ul className="flex h-[72px] items-stretch gap-2">
+            {navLinks.map((l) => {
+              const isActive = active === l.id;
+              return (
+                <li key={l.id} className="flex">
+                  <Link
+                    href={sectionHref(l.id)}
+                    aria-current={isActive ? "location" : undefined}
+                    className={`relative inline-flex items-center px-3.5 text-[0.9375rem] font-semibold transition-colors hover:text-brand-700 active:text-brand-800 ${
+                      isActive ? "text-brand-700" : "text-ink"
+                    }`}
+                  >
+                    {l.label}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute inset-x-3.5 bottom-0 h-[3px] rounded-t-full bg-brand-700 transition-transform duration-200 ${
+                        isActive ? "scale-x-100" : "scale-x-0"
+                      }`}
+                    />
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 

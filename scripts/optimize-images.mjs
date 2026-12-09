@@ -7,7 +7,8 @@ import sharp from "sharp";
 const root = new URL("../", import.meta.url).pathname;
 const srcDir = `${root}assets/photos/`;
 const outDir = `${root}public/images/`;
-const widths = [480, 800, 1200, 1600];
+// 2000 dan 2400 hanya dibuat bila foto sumbernya cukup besar (foto hero tampil ~62vw, perlu 2x di layar retina).
+const widths = [480, 800, 1200, 1600, 2000, 2400];
 
 await mkdir(outDir, { recursive: true });
 const files = (await readdir(srcDir)).filter((f) => /\.(jpe?g|png)$/i.test(f)).sort();

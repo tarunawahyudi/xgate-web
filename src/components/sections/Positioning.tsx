@@ -23,64 +23,66 @@ function Check() {
 /**
  * Inti positioning: layanan vs aplikasi. Perbandingan dibuat tabel sungguhan
  * karena isinya memang pasangan baris yang dibandingkan.
+ * Foto dan tabel sama tinggi (items-stretch), jadi tidak ada ruang kosong di salah satu sisi.
  */
 export function Positioning() {
   const [colA, colB] = positioning.compare.columns;
   return (
-    <section id="mengapa" aria-labelledby="mengapa-title" className="pt-20 pb-20 md:pt-28 md:pb-28">
-      <Container className="grid items-start gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-        <div className="lg:sticky lg:top-28">
-          <SectionHeading id="mengapa-title" kicker={positioning.kicker} title={positioning.title}>
-            <p className="measure mt-5 text-ink-soft">{positioning.text}</p>
-          </SectionHeading>
+    <section id="mengapa" aria-labelledby="mengapa-title" className="pt-24 pb-20 md:pt-32 md:pb-28">
+      <Container>
+        <SectionHeading id="mengapa-title" kicker={positioning.kicker} title={positioning.title} layout="split">
+          <p className="text-ink-soft">{positioning.text}</p>
+        </SectionHeading>
+
+        <div className="mt-12 grid gap-6 lg:mt-14 lg:grid-cols-[0.72fr_1.6fr] lg:gap-8">
           <Photo
             name="doctor-portrait"
             alt={positioning.photoAlt}
-            sizes="(min-width: 1024px) 30vw, 90vw"
-            className="clip-blade-right mt-10 hidden aspect-[4/3] rounded-tl-[24px] rounded-bl-[24px] lg:block"
-            imgClassName="object-[50%_22%]"
+            sizes="(min-width: 1024px) 28vw, 90vw"
+            className="hidden rounded-[24px] lg:block"
+            imgClassName="absolute inset-0 object-[50%_22%]"
           />
-        </div>
 
-        <div className="overflow-hidden rounded-[24px] border border-line bg-white">
-          <table className="w-full border-collapse text-left">
-            <caption className="sr-only">
-              Perbandingan {colA} dengan {colB}
-            </caption>
-            <thead className="hidden md:table-header-group">
-              <tr>
-                <th scope="col" className="w-1/2 bg-paper px-6 py-5 text-[0.9375rem] font-bold text-ink-soft">
-                  {colA}
-                </th>
-                <th scope="col" className="w-1/2 bg-brand-50 px-6 py-5 text-[0.9375rem] font-bold text-ink">
-                  <span className="flex items-center gap-2.5">
-                    <Logo variant="symbol" className="h-4 w-auto" />
-                    {colB}
-                  </span>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {positioning.compare.rows.map(([a, b]) => (
-                <tr key={a} className="grid border-t border-line first:border-t-0 md:table-row md:first:border-t">
-                  <td className="px-5 pt-5 pb-2 align-top text-[0.9375rem] text-ink-soft md:px-6 md:py-5">
-                    <span className="mb-1 block text-[0.75rem] font-bold md:hidden">{colA}</span>
-                    <span className="flex gap-2.5">
-                      <Cross />
-                      {a}
+          <div className="overflow-hidden rounded-[24px] border border-line bg-white">
+            <table className="w-full border-collapse text-left">
+              <caption className="sr-only">
+                Perbandingan {colA} dengan {colB}
+              </caption>
+              <thead className="hidden md:table-header-group">
+                <tr>
+                  <th scope="col" className="w-1/2 bg-paper px-6 py-5 text-[0.9375rem] font-bold text-ink-soft">
+                    {colA}
+                  </th>
+                  <th scope="col" className="w-1/2 bg-brand-50 px-6 py-5 text-[0.9375rem] font-bold text-ink">
+                    <span className="flex items-center gap-2.5">
+                      <Logo variant="symbol" className="h-4 w-auto" />
+                      {colB}
                     </span>
-                  </td>
-                  <td className="bg-brand-50/60 px-5 pt-2 pb-5 align-top text-[0.9375rem] font-semibold text-ink md:bg-brand-50 md:px-6 md:py-5">
-                    <span className="mb-1 block text-[0.75rem] font-bold text-brand-700 md:hidden">{colB}</span>
-                    <span className="flex gap-2.5">
-                      <Check />
-                      {b}
-                    </span>
-                  </td>
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {positioning.compare.rows.map(([a, b]) => (
+                  <tr key={a} className="grid border-t border-line first:border-t-0 md:table-row md:first:border-t">
+                    <td className="px-5 pt-5 pb-2 align-top text-[0.9375rem] text-ink-soft md:px-6 md:py-5">
+                      <span className="mb-1 block text-[0.75rem] font-bold md:hidden">{colA}</span>
+                      <span className="flex gap-2.5">
+                        <Cross />
+                        {a}
+                      </span>
+                    </td>
+                    <td className="bg-brand-50/60 px-5 pt-2 pb-5 align-top text-[0.9375rem] font-semibold text-ink md:bg-brand-50 md:px-6 md:py-5">
+                      <span className="mb-1 block text-[0.75rem] font-bold text-brand-700 md:hidden">{colB}</span>
+                      <span className="flex gap-2.5">
+                        <Check />
+                        {b}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </Container>
     </section>

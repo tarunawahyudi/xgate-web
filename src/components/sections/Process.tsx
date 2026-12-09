@@ -9,7 +9,7 @@ import { processSteps } from "@/content/landing";
 export function Process() {
   const last = processSteps.steps.length - 1;
   return (
-    <section id="tahapan" aria-labelledby="tahapan-title" className="pb-20 md:pb-28">
+    <section id="tahapan" aria-labelledby="tahapan-title" className="bg-paper py-20 md:py-28">
       <Container>
         <SectionHeading id="tahapan-title" kicker={processSteps.kicker} title={processSteps.title} />
         <ol className="relative mt-12 grid gap-0 lg:grid-cols-5 lg:gap-6">
