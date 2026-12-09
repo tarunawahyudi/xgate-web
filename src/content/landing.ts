@@ -8,9 +8,9 @@ import type { IconName } from "@/components/brand/Icon3D";
  */
 
 export const hero = {
-  titleLead: "Integrasi SIMRS & SIMKlinik ke ",
-  titleAccent: "SATUSEHAT",
-  titleTail: ", kami kerjakan sampai tuntas.",
+  titleLead: "Integrasi SATUSEHAT ",
+  titleAccent: "tanpa harus ganti sistem",
+  titleTail: "",
   subtitle: `${site.productName} adalah layanan integrasi untuk rumah sakit dan klinik. Tim kami menghubungkan SIMRS Anda ke SATUSEHAT, lalu menjaga kirimannya tetap lengkap setiap hari.`,
   ctaPrimary: "Jadwalkan Konsultasi",
   ctaSecondary: "Lihat ruang lingkup layanan",
