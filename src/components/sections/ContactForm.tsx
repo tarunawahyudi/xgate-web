@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { AlertCircle, LoaderCircle } from "lucide-react";
 import { WhatsAppIcon } from "@/components/brand/WhatsAppIcon";
 import { contact } from "@/content/landing";
 import { events, track } from "@/lib/analytics";
@@ -11,6 +10,25 @@ import { formMode, normalizeWhatsapp, submitLead, type Lead } from "@/lib/form";
 import { whatsappUrl } from "@/lib/links";
 
 const f = contact.form;
+
+function AlertIcon({ className }: { className: string }) {
+  return (
+    <svg viewBox="0 0 16 16" className={className} fill="none" aria-hidden="true">
+      <circle cx="8" cy="8" r="6.5" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M8 4.8v3.7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx="8" cy="11" r="1" fill="currentColor" />
+    </svg>
+  );
+}
+
+function Spinner() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-5 animate-spin" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeOpacity="0.3" strokeWidth="2.5" />
+      <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+    </svg>
+  );
+}
 type Field = keyof Lead;
 const order: Field[] = ["name", "role", "facility", "city", "whatsapp", "simrs"];
 const required: Field[] = ["name", "role", "facility", "city", "whatsapp"];
@@ -23,7 +41,7 @@ function validate(name: Field, value: string): string {
 }
 
 /**
- * Form cek kepatuhan. Validasi inline berbahasa Indonesia, honeypot + batas waktu
+ * Form konsultasi. Validasi inline berbahasa Indonesia, honeypot + batas waktu
  * minimal pengisian (tanpa reCAPTCHA). Tanpa endpoint: membuka WhatsApp berisi isian.
  */
 export function ContactForm() {
@@ -105,12 +123,10 @@ export function ContactForm() {
             <div key={name} className={name === "facility" || name === "simrs" ? "sm:col-span-2" : ""}>
               <label
                 htmlFor={id}
-                className="flex items-baseline justify-between gap-2 text-[0.9375rem] font-semibold text-green-900"
+                className="flex items-baseline justify-between gap-2 text-[0.9375rem] font-semibold text-ink"
               >
                 {field.label}
-                <span className="font-mono text-[0.6875rem] font-normal text-ink-muted">
-                  {isRequired ? f.required : f.optional}
-                </span>
+                <span className="text-[0.75rem] font-medium text-ink-soft">{isRequired ? f.required : f.optional}</span>
               </label>
               <input
                 id={id}
@@ -124,8 +140,8 @@ export function ContactForm() {
                 aria-invalid={err ? true : undefined}
                 aria-describedby={err ? `${id}-error` : undefined}
                 onBlur={onBlur}
-                className={`mt-1.5 block min-h-12 w-full rounded-[12px] border bg-white px-3.5 text-base text-ink transition outline-none placeholder:text-ink-muted/70 focus:border-green-600 focus:ring-2 focus:ring-green-600/25 ${
-                  err ? "border-status-fail" : "border-[#C9DDD4] hover:border-green-700/50"
+                className={`mt-1.5 block min-h-12 w-full rounded-[12px] border bg-white px-3.5 text-base text-ink transition outline-none placeholder:text-ink-soft/60 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/25 ${
+                  err ? "border-[#DC2626]" : "border-line-strong hover:border-brand-600/60"
                 }`}
               />
               {err && (
@@ -133,7 +149,7 @@ export function ContactForm() {
                   id={`${id}-error`}
                   className="mt-1.5 flex items-center gap-1.5 text-[0.8125rem] font-medium text-[#B91C1C]"
                 >
-                  <AlertCircle className="size-3.5 shrink-0" aria-hidden="true" />
+                  <AlertIcon className="size-3.5 shrink-0" />
                   {err}
                 </p>
               )}
@@ -151,7 +167,7 @@ export function ContactForm() {
       <div id="form-status" aria-live="polite" role="status">
         {status === "error" && message && (
           <p className="flex items-start gap-2 rounded-[12px] bg-[#FEE2E2] px-3.5 py-3 text-[0.875rem] font-medium text-[#7F1D1D]">
-            <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+            <AlertIcon className="mt-0.5 size-4 shrink-0" />
             {message}
           </p>
         )}
@@ -161,22 +177,18 @@ export function ContactForm() {
         type="submit"
         disabled={submitting}
         data-cta="form-submit"
-        className="inline-flex min-h-13 items-center justify-center gap-2 rounded-[12px] bg-green-700 px-6 text-base font-bold text-white shadow-[0_10px_24px_-12px_rgb(4_120_87/0.7)] transition hover:bg-green-800 active:scale-[0.98] disabled:bg-green-700/70"
+        className="inline-flex min-h-13 items-center justify-center gap-2 rounded-full bg-brand-700 px-6 text-base font-bold text-white shadow-btn transition hover:bg-brand-800 active:scale-[0.98] disabled:bg-brand-700/70"
       >
-        {submitting ? (
-          <LoaderCircle className="size-5 animate-spin" aria-hidden="true" />
-        ) : (
-          formMode === "whatsapp" && <WhatsAppIcon className="size-5" />
-        )}
+        {submitting ? <Spinner /> : formMode === "whatsapp" && <WhatsAppIcon className="size-5" />}
         {submitting ? f.submitting : f.submit}
       </button>
 
-      <div className="text-[0.8125rem] leading-relaxed text-ink-muted">
-        <p className="font-semibold text-green-900">{f.note}</p>
+      <div className="text-[0.8125rem] leading-relaxed text-ink-soft">
+        <p className="font-semibold text-ink">{f.note}</p>
         {formMode === "whatsapp" && <p>{f.waFallbackNote}</p>}
         <p>
           {f.privacyLead}{" "}
-          <Link href="/kebijakan-privasi/" className="font-semibold text-green-700 underline underline-offset-2">
+          <Link href="/kebijakan-privasi/" className="font-semibold text-brand-700 underline underline-offset-2">
             {f.privacyLink}
           </Link>
           .

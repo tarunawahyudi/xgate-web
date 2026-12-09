@@ -45,7 +45,7 @@ export function serviceJsonLd() {
     serviceType: "Integrasi SIMRS ke Platform SATUSEHAT",
     category: "Integrasi data kesehatan",
     description:
-      "Layanan integrasi SATUSEHAT untuk rumah sakit dan klinik: menghubungkan SIMRS yang sudah dipakai ke SATUSEHAT, termasuk IGD dan rawat inap, dengan pemantauan kepatuhan harian.",
+      "Layanan integrasi SATUSEHAT untuk rumah sakit dan klinik: audit, pemetaan kode, dan go-live bertahap dari SIMRS yang sudah dipakai, termasuk IGD dan rawat inap, lalu pendampingan dengan pemantauan kiriman harian.",
     url: absoluteUrl("/"),
     areaServed: { "@type": "Country", name: "Indonesia" },
     audience: { "@type": "Audience", audienceType: "Rumah sakit, klinik, dan laboratorium" },

@@ -11,7 +11,7 @@ export function WhatsAppFloat() {
       rel="noopener"
       data-cta="float-whatsapp"
       aria-label={common.whatsappFloat}
-      className="fixed right-6 bottom-6 z-30 hidden size-14 place-items-center rounded-full bg-green-700 text-white shadow-lift transition hover:bg-green-800 active:scale-95 md:grid"
+      className="fixed right-6 bottom-6 z-30 hidden size-14 place-items-center rounded-full bg-brand-700 text-white shadow-btn transition hover:bg-brand-800 active:scale-95 md:grid"
     >
       <WhatsAppIcon className="size-7" />
     </a>

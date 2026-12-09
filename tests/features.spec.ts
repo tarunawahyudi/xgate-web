@@ -62,19 +62,11 @@ test("FAQ akordeon bisa dibuka dengan keyboard", async ({ page }) => {
   await expect(first.getByText(faq.items[0].a)).toBeVisible();
 });
 
-test("simulasi demo berjalan sampai status Terkirim", async ({ page }) => {
-  await page.goto(`${base}/`);
-  const demo = page.locator("#demo");
-  await demo.getByRole("button", { name: "Putar simulasi" }).click();
-  await expect(demo.getByText("Terkirim", { exact: true })).toBeVisible({ timeout: 8000 });
-  await expect(demo.getByRole("button", { name: "Putar ulang" })).toBeVisible({ timeout: 8000 });
-});
-
-test.describe("form cek kepatuhan", () => {
+test.describe("form konsultasi", () => {
   test("validasi inline saat kosong dan nomor WA salah", async ({ page }) => {
     await page.goto(`${base}/`);
     const form = page.locator("#kontak form");
-    await form.getByRole("button", { name: /Jadwalkan Cek Gratis/ }).click();
+    await form.getByRole("button", { name: /Jadwalkan Konsultasi/ }).click();
     await expect(form.getByText("Bagian ini wajib diisi.").first()).toBeVisible();
     await expect(form.locator('[name="name"]')).toHaveAttribute("aria-invalid", "true");
     await form.locator('[name="whatsapp"]').fill("12345");
@@ -93,7 +85,7 @@ test.describe("form cek kepatuhan", () => {
     await form.locator('[name="whatsapp"]').fill("0812 3456 7890");
     await page.waitForTimeout(2700); // batas waktu minimal pengisian (anti-spam)
     const popupPromise = context.waitForEvent("page");
-    await form.getByRole("button", { name: /Jadwalkan Cek Gratis/ }).click();
+    await form.getByRole("button", { name: /Jadwalkan Konsultasi/ }).click();
     const popup = await popupPromise;
     // wa.me bisa langsung dialihkan ke api.whatsapp.com; yang penting isiannya terbawa.
     const url = decodeURIComponent(popup.url().replace(/\+/g, " "));
@@ -105,24 +97,9 @@ test.describe("form cek kepatuhan", () => {
   });
 });
 
-test.describe("mobile", () => {
-  test.skip(({ isMobile }) => !isMobile, "khusus mobile");
-
-  test("segmented control Sebelum/Sesudah berganti panel", async ({ page }) => {
-    await page.goto(`${base}/`);
-    const tabBefore = page.getByRole("tab", { name: "Sebelum" });
-    await tabBefore.click();
-    await expect(page.locator("#ba-panel-sebelum")).toBeVisible();
-    await expect(page.locator("#ba-panel-sesudah")).toBeHidden();
-    await page.keyboard.press("ArrowRight");
-    await expect(page.locator("#ba-panel-sesudah")).toBeVisible();
-  });
-
-  test("carousel gejala: titik indikator menggulir ke kartu", async ({ page }) => {
-    await page.goto(`${base}/`);
-    const list = page.locator("#gejala-list");
-    await list.scrollIntoViewIfNeeded();
-    await page.getByRole("button", { name: "Tampilkan gejala 03" }).click();
-    await expect.poll(() => list.evaluate((el) => el.scrollLeft)).toBeGreaterThan(200);
-  });
+test("tabel perbandingan layanan vs aplikasi tampil", async ({ page }) => {
+  await page.goto(`${base}/`);
+  const table = page.locator("#mengapa table");
+  await expect(table).toBeVisible();
+  expect(await table.locator("tbody tr").count()).toBeGreaterThanOrEqual(3);
 });

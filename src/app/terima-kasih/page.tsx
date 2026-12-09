@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
-import { EcgGrid } from "@/components/brand/EcgGrid";
-import { PulseLine } from "@/components/brand/PulseLine";
 import { Container } from "@/components/ui/Container";
 import { CtaButton } from "@/components/ui/CtaButton";
-import { Accent, splitAccent } from "@/components/ui/SectionHeading";
 import { thanks } from "@/content/legal";
 import { whatsappUrl } from "@/lib/links";
 
@@ -13,29 +10,24 @@ export const metadata: Metadata = {
 };
 
 export default function ThankYou() {
-  const [a, b, c] = splitAccent(thanks.title, thanks.accent);
   return (
-    <section aria-labelledby="terima-kasih-title" className="relative overflow-hidden bg-paper pt-32 pb-20 md:pt-40">
-      <EcgGrid />
-      <Container className="relative max-w-[820px]!">
-        <PulseLine className="mb-10" />
-        <h1 id="terima-kasih-title" className="text-h1">
-          {a}
-          <Accent>{b}</Accent>
-          {c}
+    <section aria-labelledby="terima-kasih-title" className="bg-paper pt-36 pb-20 md:pt-44">
+      <Container className="max-w-[880px]!">
+        <h1 id="terima-kasih-title" className="text-display">
+          {thanks.title}
         </h1>
-        <p className="mt-5 text-lg text-ink-muted">{thanks.text}</p>
-        <p className="mt-2 text-[0.9375rem] text-ink-muted">{thanks.waNote}</p>
+        <p className="mt-5 text-lg text-ink-soft">{thanks.text}</p>
+        <p className="mt-2 text-[0.9375rem] text-ink-soft">{thanks.waNote}</p>
 
-        <h2 className="mt-12 font-mono text-xs font-medium tracking-[0.08em] text-ink-muted uppercase">
-          {thanks.stepsTitle}
-        </h2>
+        <h2 className="mt-12 text-[0.9375rem] font-bold">{thanks.stepsTitle}</h2>
         <ol className="mt-4 grid gap-3 sm:grid-cols-3">
           {thanks.steps.map((s) => (
             <li key={s.code} className="rounded-[20px] border border-line bg-white p-5">
-              <span className="font-mono text-[0.75rem] text-green-700">{s.code}</span>
-              <p className="mt-1.5 font-bold text-green-900">{s.title}</p>
-              <p className="mt-1 text-[0.9375rem] text-ink-muted">{s.text}</p>
+              <span className="grid size-8 place-items-center rounded-[9px] bg-brand-700 text-[0.8125rem] font-extrabold text-white">
+                {s.code}
+              </span>
+              <p className="mt-3 font-bold">{s.title}</p>
+              <p className="mt-1 text-[0.9375rem] text-ink-soft">{s.text}</p>
             </li>
           ))}
         </ol>

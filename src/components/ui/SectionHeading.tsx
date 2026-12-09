@@ -1,51 +1,39 @@
-import { Wristband } from "@/components/brand/Wristband";
-
 type Props = {
   id: string;
-  eyebrow?: string;
+  kicker?: string;
   title: string;
-  /** Frasa di dalam title yang diberi penekanan. */
-  accent?: string;
-  accentStyle?: "serif" | "grad";
   tone?: "light" | "dark";
   align?: "left" | "center";
   className?: string;
   children?: React.ReactNode;
 };
 
-/** Pecah judul menjadi [sebelum, aksen, sesudah]. */
-export function splitAccent(title: string, accent?: string): [string, string, string] {
-  if (!accent) return [title, "", ""];
-  const i = title.indexOf(accent);
-  if (i < 0) return [title, "", ""];
-  return [title.slice(0, i), accent, title.slice(i + accent.length)];
-}
-
-export function Accent({ children, style = "serif" }: { children: React.ReactNode; style?: "serif" | "grad" }) {
-  if (style === "grad") return <span className="grad-text">{children}</span>;
-  return <span className="font-serif font-normal tracking-normal italic">{children}</span>;
-}
-
-export function SectionHeading({
-  id,
-  eyebrow,
-  title,
-  accent,
-  accentStyle = "serif",
-  tone = "light",
-  align = "left",
-  className = "",
-  children,
-}: Props) {
-  const [a, b, c] = splitAccent(title, accent);
+/**
+ * Penanda section: dua bilah miring (biru + indigo) seperti bilah logo XGATE,
+ * diikuti label biasa (bukan huruf kapital berjarak lebar).
+ */
+export function Kicker({ children, tone = "light" }: { children: React.ReactNode; tone?: "light" | "dark" }) {
   const dark = tone === "dark";
   return (
-    <div className={`${align === "center" ? "mx-auto text-center" : ""} max-w-[44rem] ${className}`}>
-      {eyebrow && <Wristband tone={tone}>{eyebrow}</Wristband>}
-      <h2 id={id} className={`text-h2 ${eyebrow ? "mt-5" : ""} ${dark ? "text-white" : ""}`}>
-        {a}
-        {b && <Accent style={dark ? "serif" : accentStyle}>{b}</Accent>}
-        {c}
+    <p className={`flex items-center gap-3 text-[0.9375rem] font-bold ${dark ? "text-brand-100" : "text-brand-700"}`}>
+      <span aria-hidden="true" className="flex gap-[3px]">
+        <span className={`skew-blade h-3.5 w-1.5 rounded-[1px] ${dark ? "bg-brand-300" : "bg-brand-600"}`} />
+        <span className={`skew-blade h-3.5 w-1.5 rounded-[1px] ${dark ? "bg-violet-300" : "bg-violet-600"}`} />
+      </span>
+      {children}
+    </p>
+  );
+}
+
+export function SectionHeading({ id, kicker, title, tone = "light", align = "left", className = "", children }: Props) {
+  const dark = tone === "dark";
+  return (
+    <div
+      className={`${align === "center" ? "mx-auto flex flex-col items-center text-center" : ""} max-w-[46rem] ${className}`}
+    >
+      {kicker && <Kicker tone={tone}>{kicker}</Kicker>}
+      <h2 id={id} className={`text-h2 ${kicker ? "mt-4" : ""} ${dark ? "text-white" : ""}`}>
+        {title}
       </h2>
       {children}
     </div>

@@ -1,51 +1,35 @@
-import { PulseLine } from "@/components/brand/PulseLine";
 import { About } from "@/components/sections/About";
-import { Audience } from "@/components/sections/Audience";
-import { Benefits } from "@/components/sections/Benefits";
-import { Comparison } from "@/components/sections/Comparison";
-import { Demo } from "@/components/sections/Demo";
+import { Contact } from "@/components/sections/Contact";
 import { Faq } from "@/components/sections/Faq";
-import { FinalCta } from "@/components/sections/FinalCta";
+import { Flow } from "@/components/sections/Flow";
 import { Hero } from "@/components/sections/Hero";
-import { HowItWorks } from "@/components/sections/HowItWorks";
-import { Pioneer } from "@/components/sections/Pioneer";
-import { Problems } from "@/components/sections/Problems";
+import { Positioning } from "@/components/sections/Positioning";
 import { Process } from "@/components/sections/Process";
 import { Regulation } from "@/components/sections/Regulation";
 import { Security } from "@/components/sections/Security";
-import { Container } from "@/components/ui/Container";
+import { Services } from "@/components/sections/Services";
 import { JsonLd, faqJsonLd, serviceJsonLd } from "@/lib/seo";
 
-/** Pemisah garis denyut antar-section yang berlatar sama. */
-function Divider({ bg = "bg-paper" }: { bg?: string }) {
-  return (
-    <div aria-hidden="true" className={bg}>
-      <Container>
-        <PulseLine />
-      </Container>
-    </div>
-  );
-}
-
+/*
+ * Urutan mengikuti pertanyaan pimpinan faskes:
+ * apa ini (hero) → kenapa layanan, bukan aplikasi → apa saja yang dikerjakan →
+ * bagaimana datanya mengalir → berapa lama → kenapa harus sekarang → amankah →
+ * siapa yang bertanggung jawab → pertanyaan sisa → bicara.
+ */
 export default function Home() {
   return (
     <>
       <JsonLd data={[serviceJsonLd(), faqJsonLd()]} />
       <Hero />
-      <Audience />
-      <Problems />
-      <Regulation />
-      <HowItWorks />
-      <Demo />
-      <Benefits />
-      <Comparison />
-      <Divider bg="bg-white" />
-      <Security />
+      <Positioning />
+      <Services />
+      <Flow />
       <Process />
-      <Pioneer />
+      <Regulation />
+      <Security />
       <About />
       <Faq />
-      <FinalCta />
+      <Contact />
     </>
   );
 }

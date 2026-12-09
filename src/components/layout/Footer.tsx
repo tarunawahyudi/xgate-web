@@ -1,7 +1,5 @@
 import Link from "next/link";
-import { Mail } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
-import { PulseLine } from "@/components/brand/PulseLine";
 import { WhatsAppIcon } from "@/components/brand/WhatsAppIcon";
 import { site } from "@/config/site";
 import { common } from "@/content/common";
@@ -9,33 +7,30 @@ import { legalLinks, navLinks } from "@/content/nav";
 import { sectionHref, whatsappUrl } from "@/lib/links";
 
 const linkCls =
-  "inline-flex min-h-11 min-w-11 items-center text-[0.9375rem] font-medium text-ink transition-colors hover:text-green-700 md:min-h-9";
+  "inline-flex min-h-11 items-center text-[0.9375rem] font-medium text-ink-soft transition-colors hover:text-brand-700 md:min-h-9";
 
+/** Footer tiga blok: identitas, navigasi, kontak. Disclaimer Kemenkes wajib (SPEC 1). */
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="relative bg-paper pb-28 md:pb-10">
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-6">
-        <PulseLine className="pt-4" />
-
-        <div className="grid gap-10 pt-12 md:grid-cols-[1.4fr_1fr_1fr] md:gap-12">
+    <footer className="border-t border-line bg-paper pb-28 md:pb-10">
+      <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
+        <div className="grid gap-10 pt-14 md:grid-cols-[1.5fr_1fr_1fr] md:gap-12">
           <div>
-            <Logo />
-            <p className="mt-4 max-w-[30ch] text-lg font-semibold text-green-900">{site.tagline}.</p>
+            <Logo className="h-9 w-auto" title={site.productName} />
+            <p className="mt-5 max-w-[36ch] text-[0.9375rem] leading-relaxed text-ink-soft">{common.footer.tagline}</p>
             <a
               href={site.parentUrl}
               target="_blank"
               rel="noopener"
-              className="mt-2 inline-flex min-h-11 items-center text-[0.9375rem] font-medium text-green-700 underline decoration-green-700/30 underline-offset-4 hover:decoration-green-700"
+              className="mt-2 inline-flex min-h-11 items-center text-[0.9375rem] font-semibold text-brand-700 underline decoration-brand-700/30 underline-offset-4 hover:decoration-brand-700"
             >
               {common.footer.product}
             </a>
           </div>
 
           <nav aria-label="Tautan footer">
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-muted">
-              {common.footer.navTitle}
-            </p>
+            <p className="text-sm font-bold text-ink">{common.footer.navTitle}</p>
             <ul className="mt-3 grid grid-cols-2 gap-x-6 md:grid-cols-1">
               {navLinks.map((l) => (
                 <li key={l.id}>
@@ -55,13 +50,14 @@ export function Footer() {
           </nav>
 
           <div>
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-muted">
-              {common.footer.contactTitle}
-            </p>
+            <p className="text-sm font-bold text-ink">{common.footer.contactTitle}</p>
             <ul className="mt-3">
               <li>
                 <a href={`mailto:${site.email}`} className={`${linkCls} gap-2.5`} data-cta="footer-email">
-                  <Mail className="size-[1.125rem] text-green-700" aria-hidden="true" strokeWidth={1.75} />
+                  <svg viewBox="0 0 24 24" className="size-[1.125rem] text-brand-700" fill="none" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" strokeWidth="1.8" />
+                    <path d="m4 7 8 6 8-6" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+                  </svg>
                   {site.email}
                 </a>
               </li>
@@ -73,7 +69,7 @@ export function Footer() {
                   className={`${linkCls} gap-2.5`}
                   data-cta="footer-whatsapp"
                 >
-                  <WhatsAppIcon className="size-[1.125rem] text-green-700" />
+                  <WhatsAppIcon className="size-[1.125rem] text-brand-700" />
                   WhatsApp
                 </a>
               </li>
@@ -81,14 +77,10 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 rounded-[16px] border border-dashed border-green-700/25 bg-white/60 p-4 sm:p-5">
-          <p className="font-mono text-[0.6875rem] font-medium tracking-[0.08em] text-ink-muted">
-            {common.footer.noteLabel}
-          </p>
-          <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{common.footer.disclaimer}</p>
+        <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-[0.8125rem] leading-relaxed text-ink-soft md:flex-row md:justify-between md:gap-10">
+          <p className="max-w-[80ch]">{common.footer.disclaimer}</p>
+          <p className="shrink-0">{common.footer.copyright(year)}</p>
         </div>
-
-        <p className="mt-6 font-mono text-xs text-ink-muted">{common.footer.copyright(year)}</p>
       </div>
     </footer>
   );

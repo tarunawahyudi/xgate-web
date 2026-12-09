@@ -1,4 +1,4 @@
-# Simpul oleh Naluris: landing page
+# XGATE oleh Naluris: landing page
 
 Landing page integrasi SIMRS ke SATUSEHAT. Next.js 16 (App Router), TypeScript strict, Tailwind v4, diekspor statis (`out/`) dan siap dideploy ke Vercel.
 
@@ -8,14 +8,14 @@ Butuh Node.js 22 atau lebih baru.
 
 ```bash
 npm install
-npm run dev          # http://localhost:3000/simpul/
+npm run dev          # http://localhost:3000/xgate/
 ```
 
 | Skrip | Fungsi |
 | --- | --- |
-| `npm run dev` | Server pengembangan. Halaman katalog komponen ada di `/simpul/_dev/ui/` (hanya saat dev). |
+| `npm run dev` | Server pengembangan. |
 | `npm run build` | Static export ke `out/`. |
-| `npm run serve` | Menyajikan `out/` di http://localhost:4173/simpul/ (meniru basePath, dengan gzip). |
+| `npm run serve` | Menyajikan `out/` di http://localhost:4173/xgate/ (meniru basePath, dengan gzip). |
 | `npm run lint` / `typecheck` / `format` | ESLint, `tsc --noEmit`, Prettier. |
 | `npm test` | Playwright (desktop + mobile) terhadap hasil build. Jalankan `npm run build` dulu. Sekali saja: `npm run test:install`. |
 | `npm run lhci` / `lhci:desktop` | Lighthouse CI mobile / desktop terhadap `out/`. Laporan di `.lighthouseci/`. |
@@ -67,24 +67,24 @@ CSP di `vercel.ts` otomatis mengizinkan origin skrip yang dipilih. Setiap elemen
 
    | Variabel | Default | Kegunaan |
    | --- | --- | --- |
-   | `NEXT_PUBLIC_BASE_PATH` | `/simpul` | Subpath situs. Isi string kosong untuk deploy di root domain/subdomain. |
-   | `NEXT_PUBLIC_SITE_URL` | `https://naluris.com/simpul` | URL kanonik (canonical, OG, sitemap, JSON-LD). Tanpa garis miring di akhir. |
+   | `NEXT_PUBLIC_BASE_PATH` | `/xgate` | Subpath situs. Isi string kosong untuk deploy di root domain/subdomain. |
+   | `NEXT_PUBLIC_SITE_URL` | `https://naluris.com/xgate` | URL kanonik (canonical, OG, sitemap, JSON-LD). Tanpa garis miring di akhir. |
 
 Pilihan alamat:
 
-- **`naluris.com/simpul` dengan naluris.com milik situs lain:** deploy proyek ini (default basePath `/simpul`), lalu di proyek naluris.com tambahkan rewrite `"/simpul/:path*"` ke `https://<proyek-ini>.vercel.app/simpul/:path*`. Salin baris `Disallow` dan `Sitemap` dari `out/robots.txt` ke robots.txt naluris.com, karena crawler hanya membaca robots.txt di root domain.
-- **Proyek ini memegang naluris.com:** pasang domain di proyek ini. Root dialihkan ke `/simpul/` dan `/robots.txt` disajikan otomatis.
-- **Subdomain (mis. simpul.naluris.com):** set `NEXT_PUBLIC_BASE_PATH=""` dan `NEXT_PUBLIC_SITE_URL=https://simpul.naluris.com`.
+- **`naluris.com/xgate` dengan naluris.com milik situs lain:** deploy proyek ini (default basePath `/xgate`), lalu di proyek naluris.com tambahkan rewrite `"/xgate/:path*"` ke `https://<proyek-ini>.vercel.app/xgate/:path*`. Salin baris `Disallow` dan `Sitemap` dari `out/robots.txt` ke robots.txt naluris.com, karena crawler hanya membaca robots.txt di root domain.
+- **Proyek ini memegang naluris.com:** pasang domain di proyek ini. Root dialihkan ke `/xgate/` dan `/robots.txt` disajikan otomatis.
+- **Subdomain (mis. xgate.naluris.com):** set `NEXT_PUBLIC_BASE_PATH=""` dan `NEXT_PUBLIC_SITE_URL=https://xgate.naluris.com`.
 
 Deploy preview: set `NEXT_PUBLIC_SITE_URL` ke URL preview agar URL OG tidak menunjuk ke produksi.
 
-**Hosting sendiri:** `npm run build`, lalu unggah isi `out/` ke folder `simpul/` di server statis mana pun. Tambahkan header keamanan dari `vercel.ts` ke konfigurasi server.
+**Hosting sendiri:** `npm run build`, lalu unggah isi `out/` ke folder `xgate/` di server statis mana pun. Tambahkan header keamanan dari `vercel.ts` ke konfigurasi server.
 
 ## Setelah live
 
-1. Google Search Console: tambahkan properti, isi `site.googleSiteVerification`, deploy ulang, lalu kirim `https://naluris.com/simpul/sitemap.xml`.
+1. Google Search Console: tambahkan properti, isi `site.googleSiteVerification`, deploy ulang, lalu kirim `https://naluris.com/xgate/sitemap.xml`.
 2. Bing Webmaster Tools: isi `site.bingSiteVerification` (atau impor dari Search Console), lalu kirim sitemap yang sama.
-3. Uji pratinjau tautan di WhatsApp dan LinkedIn (gambar OG ada di `/simpul/opengraph-image`).
+3. Uji pratinjau tautan di WhatsApp dan LinkedIn (gambar OG ada di `/xgate/opengraph-image`).
 
 ## Struktur
 
@@ -93,14 +93,14 @@ src/
   app/            rute: beranda, kebijakan-privasi, syarat-ketentuan, terima-kasih, 404,
                   sitemap, robots, manifest, OG image, ikon
   components/
-    brand/        logo, simpul (knot), garis denyut EKG, ikon
+    brand/        logo XGATE, ikon 3D, ikon WhatsApp
     layout/       header, footer, bar aksi mobile, tombol WA, analitik
     sections/     satu file per section landing
     ui/           tombol, kartu, segmented control, bottom sheet, foto
   config/site.ts  konfigurasi tunggal
   content/        semua copy
   lib/            SEO (JSON-LD), form, analitik, tautan
-  styles/         token desain "Denyut Data" dan animasi
+  styles/         token desain XGATE (warna dari logo, motif bilah miring)
 scripts/          optimasi gambar, ikon, server statis
 tests/            Playwright
 ```

@@ -86,7 +86,7 @@ test.describe("mobile", () => {
 
   test("bar aksi bawah muncul setelah hero terlewati", async ({ page }) => {
     await page.goto(`${base}/`);
-    const bar = page.locator('[data-cta="bar-demo"]');
+    const bar = page.locator('[data-cta="bar-konsultasi"]');
     await expect(bar).not.toBeInViewport();
     await page.evaluate(() => window.scrollTo(0, 1400));
     await expect(bar).toBeInViewport();

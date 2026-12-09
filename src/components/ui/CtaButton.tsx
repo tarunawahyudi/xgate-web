@@ -19,21 +19,20 @@ type Props = {
 };
 
 /*
- * Tombol utama memakai hijau 700 solid, bukan --grad-primary:
- * teks putih di atas #10B981 hanya 2.5:1 (gagal WCAG AA). Hijau 700 = 5.5:1.
- * Gradasi primer tetap dipakai di logo, yang tidak memuat teks.
+ * Tombol utama: brand-700 solid (putih di atasnya 6.6:1). Biru logo #2F6BF5 hanya 4.6:1,
+ * jadi dipakai untuk hover/aksen, bukan latar teks kecil.
+ * Bentuk pil hanya untuk tombol, agar tombol terbaca beda dari kartu (radius 20px) dan input (12px).
  */
 const variants: Record<Variant, string> = {
-  primary:
-    "bg-green-700 text-white shadow-[0_10px_24px_-12px_rgb(4_120_87/0.7),inset_0_1px_0_rgb(255_255_255/0.18)] hover:bg-green-800",
-  secondary: "border border-green-700/30 bg-white text-green-800 hover:border-green-700 hover:bg-mint-50",
-  light: "bg-white text-green-900 shadow-[0_10px_30px_-14px_rgb(0_0_0/0.5)] hover:bg-mint-50",
-  "ghost-dark": "border border-white/35 text-white hover:border-white hover:bg-white/10",
+  primary: "bg-brand-700 text-white shadow-btn hover:bg-brand-800",
+  secondary: "border border-line-strong bg-white text-ink hover:border-brand-600 hover:text-brand-700",
+  light: "bg-white text-navy-900 shadow-[0_12px_30px_-14px_rgb(0_0_0/0.55)] hover:bg-brand-50",
+  "ghost-dark": "border border-white/40 text-white hover:border-white hover:bg-white/10",
 };
 
 const sizes: Record<Size, string> = {
   md: "min-h-11 px-5 text-[0.9375rem]",
-  lg: "min-h-13 px-6 text-base",
+  lg: "min-h-13 px-7 text-base",
 };
 
 export function CtaButton({
@@ -48,7 +47,7 @@ export function CtaButton({
   ...rest
 }: Props) {
   const isExternal = external ?? /^(https?:|mailto:|tel:)/.test(href);
-  const cls = `inline-flex items-center justify-center gap-2 rounded-[12px] font-bold leading-tight transition-[background-color,border-color,transform] duration-150 active:scale-[0.98] ${variants[variant]} ${sizes[size]} ${className}`;
+  const cls = `inline-flex items-center justify-center gap-2 rounded-full font-bold leading-tight transition-[background-color,border-color,transform] duration-150 active:scale-[0.98] ${variants[variant]} ${sizes[size]} ${className}`;
   const content = (
     <>
       {whatsapp && <WhatsAppIcon className="size-5 shrink-0" />}

@@ -4,9 +4,9 @@
       "startServerCommand": "node scripts/serve-static.mjs 4174",
       "startServerReadyPattern": "Serving out/",
       "url": [
-        "http://localhost:4174/simpul/",
-        "http://localhost:4174/simpul/kebijakan-privasi/",
-        "http://localhost:4174/simpul/syarat-ketentuan/"
+        "http://localhost:4174/xgate/",
+        "http://localhost:4174/xgate/kebijakan-privasi/",
+        "http://localhost:4174/xgate/syarat-ketentuan/"
       ],
       "numberOfRuns": 3,
       "settings": {

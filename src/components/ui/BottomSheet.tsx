@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { X } from "lucide-react";
 
 type Props = {
   open: boolean;
@@ -51,7 +50,7 @@ export function BottomSheet({ open, onClose, title, closeLabel, children, id }: 
       ref={ref}
       id={id}
       aria-label={title}
-      className="sheet md:hidden"
+      className="sheet lg:hidden"
       onClose={onClose}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
@@ -59,7 +58,7 @@ export function BottomSheet({ open, onClose, title, closeLabel, children, id }: 
     >
       <div
         ref={panelRef}
-        className="rounded-t-[28px] bg-white pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[0_-20px_50px_-20px_rgb(2_44_34/0.4)] transition-transform duration-200"
+        className="rounded-t-[28px] bg-white pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[0_-20px_50px_-20px_rgb(11_18_54/0.4)] transition-transform duration-200"
       >
         <div
           className="flex touch-none justify-center pt-3 pb-2"
@@ -68,17 +67,19 @@ export function BottomSheet({ open, onClose, title, closeLabel, children, id }: 
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerUp}
         >
-          <span aria-hidden="true" className="h-1.5 w-11 rounded-full bg-green-900/15" />
+          <span aria-hidden="true" className="h-1.5 w-11 rounded-full bg-navy-900/15" />
         </div>
         <div className="flex items-center justify-between px-5 pb-2">
-          <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-muted">{title}</p>
+          <p className="text-sm font-bold text-ink-soft">{title}</p>
           <button
             type="button"
             onClick={onClose}
             aria-label={closeLabel}
-            className="-mr-2 grid size-11 place-items-center rounded-full text-green-900 transition hover:bg-mint-50 active:scale-95"
+            className="-mr-2 grid size-11 place-items-center rounded-full text-ink transition hover:bg-brand-50 active:scale-95"
           >
-            <X className="size-5" aria-hidden="true" strokeWidth={2} />
+            <svg viewBox="0 0 24 24" className="size-5" fill="none" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            </svg>
           </button>
         </div>
         {children}

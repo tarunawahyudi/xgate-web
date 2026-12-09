@@ -1,44 +1,63 @@
+import { useId } from "react";
 import { site } from "@/config/site";
-import { common } from "@/content/common";
-import { LogoMark } from "./LogoMark";
 
 type Props = {
+  /** "full" = simbol + wordmark, "symbol" = simbol X saja. */
   variant?: "full" | "symbol";
   tone?: "color" | "white";
-  showByline?: boolean;
   className?: string;
+  /** Isi bila logo berdiri sendiri (bukan di dalam tautan berlabel). */
+  title?: string;
 };
 
-/**
- * Wordmark ditulis sebagai teks HTML (Plus Jakarta Sans 800), bukan SVG,
- * supaya nama produk ikut berubah saat site.productName diganti.
- */
-export function Logo({ variant = "full", tone = "color", showByline = true, className = "" }: Props) {
-  if (variant === "symbol") {
-    return <LogoMark tone={tone} className={`size-9 ${className}`} title={site.productName} />;
-  }
-  const onDark = tone === "white";
+/* Geometri dari brand/xgate-logo.svg (berkas resmi dari pemilik brand). */
+const WORDMARK =
+  "M3.464665076956429 0.0 304.0 -415.484283546499 303.60340342510295 -296.9463472794277 16.085085627574244 -700.0H199.6256232386733L398.5549533925862 -419.484283546499L321.7591588987644 -418.484283546499L518.4986993279862 -700.0H694.0562540646L407.74474311727727 -304.1361370041188V-419.8638629958812L710.8664643399089 0.0H524.1361370041188L317.9659657489703 -296.73954042922173L391.96856709299806 -297.1361370041188L189.1949924127466 0.0ZM1174.603403425103 11.776176024279211Q1092.017017125515 11.776176024279211 1022.3272274008239 -14.72382397572079Q952.6374376761327 -41.22382397572079 901.3442445263386 -89.9221222631693Q850.0510513765446 -138.6204205506178 821.6544548016475 -204.71531541296338Q793.2578582267505 -270.8102102753089 793.2578582267505 -350.0Q793.2578582267505 -429.1897897246911 821.6544548016475 -495.2846845870366Q850.0510513765446 -561.3795794493822 901.8442445263386 -610.0778777368307Q953.6374376761327 -658.7761760242793 1023.7238239757207 -685.2761760242793Q1093.810210275309 -711.7761760242793 1177.793193149794 -711.7761760242793Q1270.9319314979407 -711.7761760242793 1345.4927921092565 -681.0Q1420.0536527205722 -650.2238239757207 1470.6400390201604 -591.2578582267505L1367.308909603295 -495.06546715803165Q1328.8782787773685 -535.4790808584435 1284.0425428137873 -554.9790808584435Q1239.206806850206 -574.4790808584435 1185.5693691740732 -574.4790808584435Q1135.1047040971168 -574.4790808584435 1093.0451441578148 -558.2552568827227Q1050.985584218513 -542.031432907002 1020.5379362670714 -512.0922935183178Q990.0902883156298 -482.15315412963366 973.5647626273575 -441.10210275308907Q957.0392369390852 -400.05105137654454 957.0392369390852 -350.0Q957.0392369390852 -301.3455451983525 973.5647626273575 -260.0961955343594Q990.0902883156298 -218.84684587036637 1020.5379362670714 -188.60600476913072Q1050.985584218513 -158.36516366789508 1092.3468458703665 -141.94304140472576Q1133.7081075222197 -125.52091914155648 1183.7761760242793 -125.52091914155648Q1232.2238239757207 -125.52091914155648 1277.4646650769564 -141.13283112941687Q1322.705506178192 -156.74474311727727 1366.308909603295 -193.96856709299806L1457.880880121396 -77.22382397572079Q1400.5183177975287 -33.62042055061782 1325.1557554736614 -10.922122263169307Q1249.793193149794 11.776176024279211 1174.603403425103 11.776176024279211ZM1457.880880121396 -77.22382397572079 1310.2042055061781 -98.17277259917624V-361.1557554736614H1457.880880121396ZM1555.6544548016475 0.0 1867.6884890526771 -700.0H2027.8834814654238L2340.5209191415565 0.0H2171.342943854325L1914.5693691740732 -617.5667678300455H1978.8128116193366L1722.0392369390852 0.0ZM1712.3115109473229 -149.75655755473662 1754.8128116193366 -272.69109039670496H2115.4306308259265L2158.5353349230436 -149.75655755473662ZM2598.705506178192 0.0V-567.6858877086495H2375.0V-700H2984.7957944938216V-567.6858877086495H2761.0902883156296V0.0ZM3111.9463472794278 0.0V-700.0H3640.5183177975287V-569.6688705831347H3272.7447431172773V-130.3311294168654H3654.1217212226315V0.0ZM3260.968567092998 -292.32592672880986V-418.2774766962931H3598.311510947323V-292.32592672880986Z";
+
+const BLADES = [
+  { id: "tl", points: "8,8 34,8 55,44 29,44", stops: ["#2F6BF5", "#3B5CEB"], dir: [0, 0, 1, 1] },
+  { id: "bl", points: "8,92 34,92 55,56 29,56", stops: ["#62A3F8", "#7DB6FB"], dir: [0, 1, 1, 0] },
+  { id: "tr", points: "112,8 86,8 65,44 91,44", stops: ["#9A8FF5", "#7F74EF"], dir: [1, 0, 0, 1] },
+  { id: "br", points: "112,92 86,92 65,56 91,56", stops: ["#6E5EE8", "#5644D8"], dir: [1, 1, 0, 0] },
+] as const;
+
+export function Logo({ variant = "full", tone = "color", className = "", title }: Props) {
+  const uid = useId().replace(/:/g, "");
+  const full = variant === "full";
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <LogoMark tone={tone} className="size-9 shrink-0" />
-      <span className="flex flex-col leading-none">
-        <span
-          className={`font-display text-[1.375rem] font-extrabold tracking-[-0.03em] ${
-            onDark ? "text-white" : "text-green-900"
-          }`}
-        >
-          {site.productName}
-        </span>
-        {showByline && (
-          <span
-            className={`mt-1 font-mono text-[0.6875rem] tracking-[0.02em] ${
-              onDark ? "text-mint-300" : "text-ink-muted"
-            }`}
-          >
-            {common.byParent}
-          </span>
-        )}
-      </span>
-    </span>
+    <svg
+      viewBox={full ? "0 0 386 100" : "0 0 120 100"}
+      className={className}
+      role={title ? "img" : undefined}
+      aria-label={title}
+      aria-hidden={title ? undefined : true}
+      focusable="false"
+    >
+      {title && <title>{title}</title>}
+      <defs>
+        {BLADES.map((b) => (
+          <linearGradient key={b.id} id={`${uid}-${b.id}`} x1={b.dir[0]} y1={b.dir[1]} x2={b.dir[2]} y2={b.dir[3]}>
+            <stop offset="0" stopColor={b.stops[0]} />
+            <stop offset="1" stopColor={b.stops[1]} />
+          </linearGradient>
+        ))}
+      </defs>
+      {BLADES.map((b) => {
+        const fill = tone === "white" ? "#FFFFFF" : `url(#${uid}-${b.id})`;
+        return (
+          <polygon key={b.id} points={b.points} fill={fill} stroke={fill} strokeWidth="4" strokeLinejoin="round" />
+        );
+      })}
+      {full && (
+        <path
+          transform="translate(142 73.8) scale(0.0657)"
+          fill={tone === "white" ? "#FFFFFF" : "#111733"}
+          d={WORDMARK}
+        />
+      )}
+    </svg>
   );
 }
+
+/** Nama produk untuk label aksesibel logo. */
+export const logoLabel = site.productName;

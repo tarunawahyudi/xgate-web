@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
-import { BeatObserver } from "@/components/brand/BeatObserver";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { Analytics } from "@/components/layout/Analytics";
@@ -12,10 +11,8 @@ import { JsonLd, absoluteUrl, organizationJsonLd } from "@/lib/seo";
 import "@/styles/globals.css";
 
 /*
- * Plus Jakarta Sans: dirancang di Indonesia, karakter lokal untuk judul & isi.
- * Instrument Serif italic: aksen manusiawi 1–2 kata per judul.
- * JetBrains Mono: angka & kode klinis (ICD-10, persentase, nomor registrasi).
- * Hanya font judul/isi yang di-preload (SPEC 5.2).
+ * Plus Jakarta Sans: satu-satunya keluarga huruf. Dirancang di Jakarta, geometris dan tegas,
+ * sejalan dengan wordmark XGATE dan mockup acuan. Tanpa serif dan tanpa monospace.
  */
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -24,31 +21,14 @@ const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
 });
 
-const instrument = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: "italic",
-  display: "swap",
-  preload: false,
-  variable: "--font-instrument",
-});
-
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-  preload: false,
-  variable: "--font-jetbrains",
-});
-
-const title = `Integrasi SATUSEHAT Tanpa Ganti SIMRS | ${site.productName} oleh ${site.parentBrand}`;
+const title = `Layanan Integrasi SIMRS ke SATUSEHAT | ${site.productName}`;
 const description =
-  "Kirim data SIMRS rumah sakit dan klinik ke SATUSEHAT secara otomatis, termasuk IGD dan rawat inap. Tanpa ganti SIMRS. Cek kepatuhan gratis.";
+  "XGATE adalah layanan integrasi SIMRS dan SIMKlinik ke SATUSEHAT: audit, pemetaan kode, go-live, lalu pemantauan kiriman setiap hari. Tanpa ganti SIMRS. Konsultasi gratis.";
 
 export const metadata: Metadata = {
   // Dengan garis miring akhir agar URL relatif (mis. OG image) tetap di bawah basePath.
   metadataBase: new URL(`${site.url}/`),
-  title: { default: title, template: `%s | ${site.productName} oleh ${site.parentBrand}` },
+  title: { default: title, template: `%s | ${site.productName}` },
   description,
   applicationName: site.productName,
   authors: [{ name: site.parentBrand, url: site.parentUrl }],
@@ -61,6 +41,7 @@ export const metadata: Metadata = {
     "integrasi SATUSEHAT rumah sakit",
     "integrasi SATUSEHAT klinik",
     "kepatuhan SATUSEHAT",
+    "XGATE",
   ],
   alternates: { canonical: absoluteUrl("/") },
   openGraph: {
@@ -89,11 +70,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="id" className={`${jakarta.variable} ${instrument.variable} ${jetbrains.variable}`}>
+    <html lang="id" className={jakarta.variable}>
       <body>
         <a
           href="#konten"
-          className="fixed top-3 left-3 z-50 -translate-y-24 rounded-[12px] bg-green-900 px-4 py-3 font-bold text-white transition-transform focus:translate-y-0"
+          className="fixed top-3 left-3 z-50 -translate-y-24 rounded-[12px] bg-navy-900 px-4 py-3 font-bold text-white transition-transform focus:translate-y-0"
         >
           {common.skipLink}
         </a>
@@ -104,7 +85,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Footer />
         <MobileActionBar />
         <WhatsAppFloat />
-        <BeatObserver />
         <Analytics />
         <JsonLd data={organizationJsonLd()} />
       </body>

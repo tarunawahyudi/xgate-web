@@ -16,7 +16,7 @@ export const privacy: { title: string; description: string; intro: string; secti
     {
       heading: "Data yang kami kumpulkan",
       body: [
-        "Saat Anda mengisi formulir cek kepatuhan: nama, jabatan, nama rumah sakit atau klinik, kota, nomor WhatsApp, dan (jika Anda isi) nama SIMRS yang dipakai.",
+        "Saat Anda mengisi formulir konsultasi: nama, jabatan, nama rumah sakit atau klinik, kota, nomor WhatsApp, dan (jika Anda isi) nama SIMRS yang dipakai.",
         "Situs ini tidak meminta data pasien. Mohon tidak menuliskan data pasien di formulir atau pesan apa pun.",
         "Jika analitik diaktifkan, kami memakai layanan analitik yang tidak memakai cookie pelacak dan tidak menyimpan data yang mengidentifikasi Anda secara pribadi.",
       ],
@@ -24,7 +24,7 @@ export const privacy: { title: string; description: string; intro: string; secti
     {
       heading: "Untuk apa data dipakai",
       body: [
-        "Menghubungi Anda untuk menjadwalkan cek kepatuhan atau demo yang Anda minta.",
+        "Menghubungi Anda untuk menjadwalkan konsultasi yang Anda minta.",
         "Menyiapkan percakapan awal, misalnya memahami jenis fasilitas dan SIMRS Anda.",
         "Kami tidak menjual data Anda dan tidak memakainya untuk iklan pihak ketiga.",
       ],
@@ -64,7 +64,7 @@ export const privacy: { title: string; description: string; intro: string; secti
 export const terms: { title: string; description: string; intro: string; sections: Block[] } = {
   title: "Syarat & Ketentuan",
   description: `Syarat penggunaan situs ${site.productName} oleh ${site.parentBrand}.`,
-  intro: `Dengan memakai situs ini, Anda menyetujui ketentuan berikut. Situs ini adalah situs informasi produk ${site.productName} milik ${site.parentBrand}.`,
+  intro: `Dengan memakai situs ini, Anda menyetujui ketentuan berikut. Situs ini adalah situs informasi layanan ${site.productName} milik ${site.parentBrand}.`,
   sections: [
     {
       heading: "Isi situs",
@@ -99,19 +99,14 @@ export const terms: { title: string; description: string; intro: string; section
 
 export const thanks = {
   title: "Terima kasih. Permintaan Anda sudah kami terima.",
-  accent: "sudah kami terima.",
-  text: "Kami menghubungi Anda dalam 1 hari kerja untuk menjadwalkan cek kepatuhan.",
+  text: "Kami menghubungi Anda dalam 1 hari kerja untuk menjadwalkan konsultasi.",
   waNote: "Jika Anda mengirim lewat WhatsApp, pastikan pesannya sudah terkirim di aplikasi WhatsApp.",
   stepsTitle: "Langkah berikutnya",
   steps: [
-    { code: "01", title: "Kami menghubungi Anda", text: "Lewat WhatsApp, untuk menyepakati jadwal 30 menit." },
+    { code: "1", title: "Kami menghubungi Anda", text: "Lewat WhatsApp, untuk menyepakati jadwal 30 menit." },
+    { code: "2", title: "Konsultasi bersama", text: "Kita lihat posisi integrasi SATUSEHAT fasilitas Anda saat ini." },
     {
-      code: "02",
-      title: "Cek kepatuhan bersama",
-      text: "Kita lihat posisi data rumah sakit Anda saat ini di SATUSEHAT.",
-    },
-    {
-      code: "03",
+      code: "3",
       title: "Anda menerima ringkasan",
       text: "Apa yang sudah aman, apa yang tertinggal, dan langkah perbaikannya.",
     },
@@ -122,7 +117,7 @@ export const thanks = {
 
 export const notFound = {
   title: "Halaman ini tidak ditemukan.",
-  text: "Tautannya mungkin salah ketik atau halamannya sudah dipindahkan. Denyutnya tetap ada, kok.",
+  text: "Tautannya mungkin salah ketik atau halamannya sudah dipindahkan.",
   back: "Kembali ke beranda",
-  code: "404 · SINYAL HILANG",
+  code: "Galat 404",
 };

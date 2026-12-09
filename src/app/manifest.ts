@@ -6,14 +6,14 @@ export const dynamic = "force-static";
 export default function manifest(): MetadataRoute.Manifest {
   const base = site.basePath;
   return {
-    name: `${site.productName} oleh ${site.parentBrand}`,
+    name: site.productName,
     short_name: site.productName,
     description: site.tagline,
     lang: "id",
     start_url: `${base}/`,
     scope: `${base}/`,
     display: "standalone",
-    background_color: "#F7FBF9",
+    background_color: "#FFFFFF",
     theme_color: site.themeColor,
     icons: [
       { src: `${base}/icons/icon-192.png`, sizes: "192x192", type: "image/png" },

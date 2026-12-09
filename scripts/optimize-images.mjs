@@ -7,7 +7,7 @@ import sharp from "sharp";
 const root = new URL("../", import.meta.url).pathname;
 const srcDir = `${root}assets/photos/`;
 const outDir = `${root}public/images/`;
-const widths = [480, 800, 1200];
+const widths = [480, 800, 1200, 1600];
 
 await mkdir(outDir, { recursive: true });
 const files = (await readdir(srcDir)).filter((f) => /\.(jpe?g|png)$/i.test(f)).sort();

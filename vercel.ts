@@ -4,7 +4,7 @@ import { site } from "./src/config/site.ts";
 /**
  * Konfigurasi Vercel. Situs berupa static export (out/) dari Next.js.
  * - NEXT_PUBLIC_BASE_PATH kosong ("") = deploy di root domain/subdomain.
- * - Default "/simpul": root domain dialihkan ke /simpul/.
+ * - Default "/xgate": root domain dialihkan ke /xgate/.
  * Header keamanan di sini karena `headers()` Next.js tidak berlaku untuk static export.
  */
 const basePath = site.basePath;

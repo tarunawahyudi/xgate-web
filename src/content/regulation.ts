@@ -13,26 +13,25 @@
 const PERMENKES_24_2022 = "https://jdih.kemkes.go.id/storage/documents/pdfs/2022permenkes024.pdf";
 
 export const regulation = {
-  eyebrow: "CATATAN REGULASI",
+  kicker: "Mengapa sekarang",
   title: "Kepatuhan SATUSEHAT kini diawasi lebih ketat.",
-  titleAccent: "diawasi lebih ketat.",
   points: [
     {
-      code: "PASAL 21",
+      code: "Pasal 21",
       text: "Setiap fasilitas pelayanan kesehatan wajib menyelenggarakan rekam medis elektronik yang terhubung dengan SATUSEHAT.",
       source: { label: "Permenkes 24/2022 tentang Rekam Medis", href: PERMENKES_24_2022 },
     },
     {
-      code: "SANKSI",
+      code: "Sanksi",
       text: "Kementerian Kesehatan sudah menjatuhkan sanksi administratif kepada rumah sakit yang datanya belum terkirim lengkap.",
       source: { label: "Dasar sanksi: Permenkes 24/2022 Pasal 42", href: PERMENKES_24_2022 },
     },
     {
-      code: "AKREDITASI",
+      code: "Akreditasi",
       text: "Kelengkapan data turut berpengaruh pada status akreditasi rumah sakit.",
       source: { label: "Permenkes 24/2022 Pasal 42", href: PERMENKES_24_2022 },
     },
   ],
   sourceLabel: "Lihat sumber",
-  closing: "Kabar baiknya: Anda tidak perlu mengganti sistem untuk memenuhinya.",
+  closing: "Kabar baiknya: Anda tidak perlu mengganti SIMRS untuk memenuhinya.",
 } as const;

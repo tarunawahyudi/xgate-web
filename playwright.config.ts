@@ -17,7 +17,7 @@ export default defineConfig({
   // Menguji hasil build statis (out/) di bawah basePath, seperti produksi.
   webServer: {
     command: `node scripts/serve-static.mjs ${PORT}`,
-    url: `http://localhost:${PORT}/simpul/`,
+    url: `http://localhost:${PORT}/xgate/`,
     reuseExistingServer: !process.env.CI,
   },
 });
