@@ -8,33 +8,33 @@ import type { IconName } from "@/components/brand/Icon3D";
  */
 
 export const hero = {
-  titleLead: "Integrasi SATUSEHAT ",
-  titleAccent: "tanpa harus ganti sistem",
-  titleTail: "",
-  subtitle: `${site.productName} adalah layanan integrasi untuk rumah sakit dan klinik. Tim kami menghubungkan SIMRS Anda ke SATUSEHAT, lalu menjaga kirimannya tetap lengkap setiap hari.`,
+  titleLead: "Solusi Integrasi ",
+  titleAccent: "SATUSEHAT",
+  titleTail: " tanpa ganti sistem yang sudah ada",
+  subtitle: `${site.productName} adalah sistem integrasi antara SIMRS atau SIMKlinik Anda dengan SATUSEHAT, sehingga data terkirim otomatis tanpa proses manual.`,
   ctaPrimary: "Jadwalkan Konsultasi",
-  ctaSecondary: "Lihat ruang lingkup layanan",
+  ctaSecondary: `Lihat isi solusi ${site.productName}`,
   photoAlt: "Gedung rumah sakit berfasad kaca dengan pepohonan di depan lobi",
   commitments: [
     {
+      icon: "link" as IconName,
+      title: "Tanpa input dobel",
+      text: "Data terkirim otomatis, staf tidak perlu kirim manual.",
+    },
+    {
+      icon: "clipboard" as IconName,
+      title: "Lengkap, bukan sebagian",
+      text: "Seluruh data pelayanan terkirim ke SATUSEHAT.",
+    },
+    {
       icon: "hospital" as IconName,
-      title: "SIMRS tetap dipakai",
-      text: "Tidak ganti sistem, staf tidak perlu belajar ulang.",
-    },
-    {
-      icon: "server" as IconName,
-      title: "Data tetap di server Anda",
-      text: "Konektor dipasang di jaringan rumah sakit, akses baca saja.",
-    },
-    {
-      icon: "team" as IconName,
-      title: "Dikerjakan tim kami",
-      text: "Pemetaan kode, uji coba, dan go-live kami yang tangani.",
+      title: "Pelayanan tetap berjalan",
+      text: "Dipasang tanpa mengganggu operasional faskes.",
     },
     {
       icon: "monitor" as IconName,
-      title: "Dijaga setiap hari",
-      text: "Data yang tertahan dilaporkan lengkap dengan penyebabnya.",
+      title: "Kepatuhan terpantau",
+      text: "Dashboard untuk monitoring kepatuhan data.",
     },
   ],
 } as const;

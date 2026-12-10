@@ -22,13 +22,16 @@ export function Hero() {
   return (
     <section id="beranda" aria-labelledby="hero-title" className="relative">
       {/* Panggung hero: latar biru sangat muda, foto gedung di kanan yang memudar ke kiri. */}
-      <div className="relative bg-[linear-gradient(180deg,#eef3fc_0%,#f6f8fd_70%,#ffffff_100%)] pt-[72px] lg:min-h-[700px] lg:pb-[150px]">
+      <div className="relative bg-[linear-gradient(180deg,#eef3fc_0%,#f6f8fd_70%,#ffffff_100%)] pt-[72px] lg:min-h-[620px] lg:pb-[150px]">
         <div className="relative z-10 mx-auto max-w-[1240px] px-5 sm:px-8">
           <div className="max-w-[680px] pt-10 sm:pt-16 lg:pt-24">
-            <h1 id="hero-title" className="text-display lg:text-[3.3rem]">
-              {hero.titleLead}
-              <span className="text-brand-700">{hero.titleAccent}</span>
-              {hero.titleTail}
+            {/* "Solusi Integrasi SATUSEHAT" satu kelompok (satu baris di desktop), sisanya dibagi rata. */}
+            <h1 id="hero-title" className="text-display lg:text-[2.75rem] xl:text-[3.15rem]">
+              <span className="block lg:whitespace-nowrap">
+                {hero.titleLead}
+                <span className="text-brand-700">{hero.titleAccent}</span>
+              </span>
+              <span className="mt-1 block text-[0.78em] text-balance">{hero.titleTail}</span>
             </h1>
             <p className="mt-6 max-w-[46ch] text-[1.0625rem] leading-relaxed text-ink-soft md:text-lg">
               {hero.subtitle}
@@ -82,19 +85,19 @@ export function Hero() {
 
       {/* Panel komitmen: menumpuk di tepi bawah foto. Bayangan = panel ini lapisan paling depan. */}
       <div className="relative z-10 mx-auto -mt-16 max-w-[1240px] px-5 sm:px-8 lg:-mt-[110px]">
-        <ul className="grid rounded-[22px] border border-line bg-white shadow-panel sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid rounded-[22px] border border-line bg-white shadow-panel sm:grid-cols-2 xl:grid-cols-4">
           {hero.commitments.map((c, i) => (
             <li
               key={c.title}
-              className={`flex gap-4 p-5 sm:p-6 lg:p-7 ${i ? "border-t border-line sm:border-t-0" : ""} ${
+              /* Ponsel–lg: ikon di kiri, judul dan teks di kanan.
+                 xl (4 kolom): ikon sejajar judul, teks di bawah selebar kartu, jadi tidak ada baris ikon yang kosong. */
+              className={`grid grid-cols-[auto_1fr] gap-x-4 p-5 sm:p-6 lg:p-7 xl:gap-x-3 xl:gap-y-3 xl:p-6 ${i ? "border-t border-line sm:border-t-0" : ""} ${
                 i % 2 ? "sm:border-l" : ""
-              } ${i > 1 ? "sm:border-t lg:border-t-0" : ""} ${i === 2 ? "lg:border-l" : ""} border-line`}
+              } ${i > 1 ? "sm:border-t xl:border-t-0" : ""} ${i === 2 ? "xl:border-l" : ""} border-line`}
             >
-              <Icon3D name={c.icon} size={48} />
-              <div>
-                <p className="text-[1rem] leading-snug font-bold">{c.title}</p>
-                <p className="mt-1 text-[0.875rem] leading-relaxed text-ink-soft">{c.text}</p>
-              </div>
+              <Icon3D name={c.icon} size={48} className="row-span-2 xl:row-span-1 xl:size-10" />
+              <p className="text-[1rem] leading-snug font-bold xl:self-center xl:text-[0.9375rem]">{c.title}</p>
+              <p className="mt-1 text-[0.875rem] leading-relaxed text-ink-soft xl:col-span-2 xl:mt-0">{c.text}</p>
             </li>
           ))}
         </ul>

@@ -34,7 +34,7 @@ export default function OgImage() {
 
       <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
         <span style={{ fontSize: 66, fontWeight: 800, lineHeight: 1.06, letterSpacing: -2, maxWidth: 1000 }}>
-          Integrasi SATUSEHAT tanpa harus ganti sistem
+          Solusi Integrasi SATUSEHAT tanpa ganti sistem yang sudah ada
         </span>
         <span style={{ fontSize: 30, color: "#DCE6FE", maxWidth: 960 }}>
           Layanan integrasi untuk rumah sakit dan klinik: audit, pemetaan kode, go-live, dan pemantauan harian.
