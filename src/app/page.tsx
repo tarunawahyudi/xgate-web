@@ -1,20 +1,20 @@
-import { About } from "@/components/sections/About";
+import { Audience } from "@/components/sections/Audience";
 import { Contact } from "@/components/sections/Contact";
 import { Faq } from "@/components/sections/Faq";
 import { Flow } from "@/components/sections/Flow";
 import { Hero } from "@/components/sections/Hero";
 import { Positioning } from "@/components/sections/Positioning";
+import { Problems } from "@/components/sections/Problems";
 import { Process } from "@/components/sections/Process";
 import { Regulation } from "@/components/sections/Regulation";
 import { Security } from "@/components/sections/Security";
-import { Services } from "@/components/sections/Services";
 import { JsonLd, faqJsonLd, serviceJsonLd } from "@/lib/seo";
 
 /*
  * Urutan mengikuti pertanyaan pimpinan faskes:
- * apa ini (hero) → kenapa layanan, bukan aplikasi → apa saja yang dikerjakan →
+ * apa ini (hero) → apakah untuk kami → apa saja yang termasuk →
  * bagaimana datanya mengalir → berapa lama → kenapa harus sekarang → amankah →
- * siapa yang bertanggung jawab → pertanyaan sisa → bicara.
+ * pertanyaan sisa → bicara.
  */
 export default function Home() {
   return (
@@ -22,12 +22,14 @@ export default function Home() {
       <JsonLd data={[serviceJsonLd(), faqJsonLd()]} />
       <Hero />
       <Positioning />
-      <Services />
+      {/* Kandidat: pemilik brand akan memilih antara Positioning dan Audience, atau memakai keduanya. */}
+      <Audience />
+      {/* Kandidat: section Masalah, posisi final ditentukan pemilik brand. */}
+      <Problems />
       <Flow />
       <Process />
       <Regulation />
       <Security />
-      <About />
       <Faq />
       <Contact />
     </>

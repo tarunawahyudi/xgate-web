@@ -21,7 +21,7 @@ function Check() {
 }
 
 /**
- * Inti positioning: layanan vs aplikasi. Perbandingan dibuat tabel sungguhan
+ * Apa itu XGATE: solusi (software + layanan) vs bridging biasa. Perbandingan dibuat tabel sungguhan
  * karena isinya memang pasangan baris yang dibandingkan.
  * Foto dan tabel sama tinggi (items-stretch), jadi tidak ada ruang kosong di salah satu sisi.
  */
@@ -30,8 +30,8 @@ export function Positioning() {
   return (
     <section id="mengapa" aria-labelledby="mengapa-title" className="pt-24 pb-20 md:pt-32 md:pb-28">
       <Container>
-        <SectionHeading id="mengapa-title" kicker={positioning.kicker} title={positioning.title} layout="split">
-          <p className="text-ink-soft">{positioning.text}</p>
+        <SectionHeading id="mengapa-title" kicker={positioning.kicker} title={positioning.title}>
+          <p className="mt-5 max-w-[68ch] text-ink-soft">{positioning.text}</p>
         </SectionHeading>
 
         <div className="mt-12 grid gap-6 lg:mt-14 lg:grid-cols-[0.72fr_1.6fr] lg:gap-8">

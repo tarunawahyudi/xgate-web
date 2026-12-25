@@ -1,4 +1,4 @@
-// Server statis kecil untuk folder out/, meniru deploy di basePath (mis. /xgate).
+// Server statis kecil untuk folder out/, meniru deploy produksi. Isi BASE_PATH jika build memakai subpath.
 // Dipakai Playwright dan Lighthouse CI. Usage: node scripts/serve-static.mjs [port]
 import { createReadStream } from "node:fs";
 import { stat } from "node:fs/promises";
@@ -7,7 +7,7 @@ import { extname, join, normalize } from "node:path";
 import { createGzip } from "node:zlib";
 
 const port = Number(process.argv[2] ?? 4173);
-const basePath = process.env.BASE_PATH ?? "/xgate";
+const basePath = process.env.BASE_PATH ?? "";
 const root = new URL("../out", import.meta.url).pathname;
 const types = {
   ".html": "text/html; charset=utf-8",

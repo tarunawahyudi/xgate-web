@@ -7,7 +7,7 @@ import { whatsappUrl } from "@/lib/links";
 /** Akordeon native <details>/<summary>: aksesibel tanpa JS. */
 export function Faq() {
   return (
-    <section id="faq" aria-labelledby="faq-title" className="py-20 md:py-28">
+    <section id="faq" aria-labelledby="faq-title" className="bg-paper py-20 md:py-28">
       <Container className="grid grid-cols-1 gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading id="faq-title" kicker={faq.kicker} title={faq.title} />

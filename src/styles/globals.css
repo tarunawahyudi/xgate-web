@@ -245,6 +245,16 @@ dialog.sheet[open]::backdrop {
   transform: translateY(-3px);
 }
 
+/* Garis penghubung diagram Cara Kerja: putus-putus yang bergerak searah aliran data. */
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+.flow-dash {
+  animation: flow-dash 1.4s linear infinite;
+}
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,

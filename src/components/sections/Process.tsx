@@ -3,8 +3,8 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { processSteps } from "@/content/landing";
 
 /**
- * Lima tahapan nyata dengan durasi. Garis horizontal di desktop, vertikal di ponsel.
- * Langkah terakhir berwarna indigo: itu tahap berkelanjutan (Tahap 2 di section Layanan).
+ * Tahapan kerja sama. Garis horizontal di desktop, vertikal di ponsel.
+ * Langkah terakhir berwarna indigo: itu tahap berkelanjutan.
  */
 export function Process() {
   const last = processSteps.steps.length - 1;
@@ -12,7 +12,7 @@ export function Process() {
     <section id="tahapan" aria-labelledby="tahapan-title" className="bg-paper py-20 md:py-28">
       <Container>
         <SectionHeading id="tahapan-title" kicker={processSteps.kicker} title={processSteps.title} />
-        <ol className="relative mt-12 grid gap-0 lg:grid-cols-5 lg:gap-6">
+        <ol className="relative mt-12 grid gap-0 lg:grid-cols-4 lg:gap-6">
           {processSteps.steps.map((s, i) => (
             <li key={s.title} className="relative flex gap-5 pb-9 last:pb-0 lg:block lg:pb-0">
               {/* garis penghubung */}
@@ -31,9 +31,6 @@ export function Process() {
                 {i + 1}
               </span>
               <div className="lg:mt-5">
-                <p className={`text-[0.8125rem] font-bold ${i === last ? "text-violet-600" : "text-brand-700"}`}>
-                  {s.duration}
-                </p>
                 <h3 className="mt-1 text-[1.0625rem] font-bold">{s.title}</h3>
                 <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-ink-soft">{s.text}</p>
               </div>

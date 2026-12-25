@@ -21,9 +21,9 @@ const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
 });
 
-const title = `Layanan Integrasi SIMRS ke SATUSEHAT | ${site.productName}`;
+const title = `Solusi Integrasi SATUSEHAT tanpa Ganti SIMRS | ${site.productName}`;
 const description =
-  "XGATE adalah layanan integrasi SIMRS dan SIMKlinik ke SATUSEHAT: audit, pemetaan kode, go-live, lalu pemantauan kiriman setiap hari. Tanpa ganti SIMRS. Konsultasi gratis.";
+  "XGATE adalah solusi integrasi SATUSEHAT dari Naluris. Data dari SIMRS yang sudah dipakai terkirim otomatis dan lengkap, tanpa ganti SIMRS dan tanpa input dobel, dengan dashboard kepatuhan. Cek kepatuhan gratis.";
 
 export const metadata: Metadata = {
   // Dengan garis miring akhir agar URL relatif (mis. OG image) tetap di bawah basePath.

@@ -11,7 +11,6 @@ import { ContactForm } from "./ContactForm";
  * menandai titik keputusan. Teks putih di atas #183FB8 sampai #3B2FB0 lolos AA (>= 6:1).
  */
 export function Contact() {
-  const slotsLeft = 3 - site.pioneerSlotsFilled;
   return (
     <section id="kontak" aria-labelledby="kontak-title" className="pb-20 md:pb-28">
       <Container>
@@ -50,16 +49,6 @@ export function Contact() {
                   </li>
                 ))}
               </ul>
-
-              {slotsLeft > 0 && (
-                <div className="mt-8 rounded-[16px] border border-white/20 bg-white/[0.06] p-5">
-                  <p className="font-bold">{contact.pioneer.title}</p>
-                  <p className="mt-1 text-[0.9375rem] text-brand-100">{contact.pioneer.text}</p>
-                  <p className="mt-2 text-[0.8125rem] font-bold text-white">
-                    {contact.pioneer.slots(site.pioneerSlotsFilled)}
-                  </p>
-                </div>
-              )}
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <CtaButton href={whatsappUrl()} cta="kontak-whatsapp" variant="light" whatsapp>

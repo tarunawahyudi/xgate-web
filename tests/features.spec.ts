@@ -103,3 +103,11 @@ test("tabel perbandingan layanan vs aplikasi tampil", async ({ page }) => {
   await expect(table).toBeVisible();
   expect(await table.locator("tbody tr").count()).toBeGreaterThanOrEqual(3);
 });
+
+test("section untuk siapa menampilkan lima jenis faskes", async ({ page }) => {
+  await page.goto(`${base}/`);
+  const section = page.locator("#untuk-siapa");
+  await expect(section).toBeVisible();
+  await expect(section.locator("li")).toHaveCount(5);
+  await expect(section).toContainText("vendor yang sudah tidak aktif");
+});

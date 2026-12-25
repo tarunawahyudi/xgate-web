@@ -1,9 +1,11 @@
 import { site } from "@/config/site";
 import type { IconName } from "@/components/brand/Icon3D";
+import type { ImageName } from "@/content/images.generated";
 
 /**
  * Copy halaman utama. Ubah teks di sini, bukan di komponen.
- * Posisi: XGATE adalah LAYANAN integrasi (dikerjakan dan dijaga tim), bukan aplikasi yang dijual putus.
+ * Acuan: docs/XGATE-BRIEF.md. XGATE adalah SOLUSI (XGATE Gateway + layanan Naluris),
+ * bukan tim atau perusahaan. "Kami" = Naluris. Orang yang mengerjakan = engineer Naluris.
  * Tidak ada angka statistik: belum ada data pelanggan yang bisa dirujuk (R-17).
  */
 
@@ -40,95 +42,98 @@ export const hero = {
 } as const;
 
 export const positioning = {
-  kicker: "Layanan, bukan lisensi",
-  title: "Yang Anda dapat adalah tim yang bertanggung jawab, bukan sekadar perangkat lunak.",
-  text: "Integrasi SATUSEHAT jarang gagal di koneksi. Ia gagal setelahnya: kode diagnosis yang tidak cocok, IGD yang tidak ikut terkirim, aturan yang berubah, dan tidak ada yang memantau. Karena itu kami menjualnya sebagai layanan yang dijaga, bukan aplikasi yang diserahkan.",
+  kicker: `Apa itu ${site.productName}`,
+  title: "Layanan sistem integrasi dari implementasi hingga pemeliharaan.",
+  text: `${site.productName} merupakan sistem integrasi antara SIMRS atau SIMKlinik Anda dengan SATUSEHAT dengan cara yang paling efektif dan efisien tanpa harus mengubah SIMRS Anda.`,
   photoAlt: "Dokter perempuan berjas putih berdiri di taman rumah sakit",
   compare: {
-    columns: ["Membeli aplikasi integrasi", `Layanan ${site.productName}`],
+    columns: [`Tanpa ${site.productName}`, `Solusi ${site.productName}`],
     rows: [
-      ["Anda menerima aplikasi, tim IT Anda yang memasang.", "Tim kami memasang dan menghubungkan di server Anda."],
+      ["Staf mengetik ulang data", "Terkirim otomatis dari SIMRS"],
+      ["Data terkirim sebagian", "Seluruh data terkirim lengkap"],
+      ["Tidak tahu data mana yang gagal", "Daftar data belum lengkap beserta alasannya"],
+      ["Repot menyiapkan bukti kepatuhan", "Laporan kepatuhan setiap bulan"],
       [
-        "Pemetaan kode diagnosis, obat, dan lab dikerjakan sendiri.",
-        "Pemetaan kode kami kerjakan dan kami uji bersama tim Anda.",
+        "SIMRS harus diperbarui setiap kali API SATUSEHAT berubah",
+        "Pembaruan API ditangani XGATE, tanpa mengubah SIMRS dan tanpa perlu mempelajari API-nya",
       ],
-      ["Data gagal kirim baru ketahuan saat ada teguran.", "Data tertahan dilaporkan setiap hari beserta penyebabnya."],
-      ["Aturan SATUSEHAT berubah, Anda menunggu pembaruan.", "Perubahan aturan kami pantau dan sesuaikan."],
-      ["Kontak hanya lewat tiket dukungan.", "Satu penanggung jawab yang mengenal sistem Anda."],
+      ["Tim IT memasang dan merawat integrasi sendiri", "Dipasang dan dipelihara, tim IT tidak terbebani"],
     ],
   },
 } as const;
 
-export const services = {
-  kicker: "Ruang lingkup layanan",
-  title: "Dari audit pertama sampai data terkirim setiap hari.",
-  text: "Layanan dibagi dua tahap. Tahap pertama membuat integrasi berjalan. Tahap kedua menjaganya tetap lengkap.",
-  phases: [
+/** Section "Untuk siapa": pembaca harus menemukan jenis faskesnya sendiri dalam sekali lihat. */
+export const audience = {
+  kicker: "Untuk siapa",
+  title: "Untuk faskes yang sudah punya sistem, tapi datanya belum lengkap di SATUSEHAT.",
+  groups: [
     {
-      label: "Tahap 1",
-      name: "Implementasi",
-      note: "Sekali jalan, 8 sampai 10 minggu",
-      tone: "blue" as const,
-      deliverablesLabel: "Yang Anda terima di akhir tahap ini",
-      deliverables: [
-        "Laporan audit tertulis",
-        "Tabel pemetaan kode yang disetujui tim Anda",
-        "Berita acara go-live per layanan",
-      ],
+      label: "Rumah sakit",
       items: [
-        {
-          icon: "clipboard" as IconName,
-          title: "Audit sistem dan data",
-          text: "Kami memeriksa SIMRS, struktur database, dan kualitas data, lalu memberi laporan tertulis apa yang siap dan apa yang perlu dibenahi.",
-        },
-        {
-          icon: "link" as IconName,
-          title: "Pemetaan dan integrasi",
-          text: "Diagnosis ke ICD-10, obat ke KFA, hasil lab ke LOINC. Rawat jalan, IGD, rawat inap, farmasi, dan laboratorium dihubungkan ke SATUSEHAT.",
-        },
-        {
-          icon: "calendar" as IconName,
-          title: "Uji coba dan go-live bertahap",
-          text: "Dijalankan per layanan, diuji bersama petugas Anda, supaya pelayanan pasien tidak terganggu.",
-        },
+        { icon: "hospital" as IconName, name: "Rumah sakit swasta" },
+        { icon: "civic" as IconName, name: "RSUD" },
       ],
     },
     {
-      label: "Tahap 2",
-      name: "Pendampingan bulanan",
-      note: "Berkelanjutan, selama kerja sama berjalan",
-      tone: "violet" as const,
+      label: "Klinik",
       items: [
-        {
-          icon: "monitor" as IconName,
-          title: "Pemantauan kiriman harian",
-          text: "Setiap kiriman ke SATUSEHAT diperiksa. Yang gagal karena sistem kami perbaiki tanpa menunggu laporan.",
-        },
-        {
-          icon: "document" as IconName,
-          title: "Daftar data tertahan",
-          text: "Data yang belum lengkap di SIMRS, misalnya NIK pasien kosong, dikirim ke petugas Anda dalam daftar yang jelas.",
-        },
-        {
-          icon: "refresh" as IconName,
-          title: "Penyesuaian saat aturan berubah",
-          text: "Ketika Kementerian Kesehatan memperbarui spesifikasi, kami yang menyesuaikan konektor.",
-        },
-        {
-          icon: "headset" as IconName,
-          title: "Laporan dan penanggung jawab",
-          text: "Laporan kepatuhan bulanan untuk pimpinan, dan satu kontak yang bisa dihubungi langsung.",
-        },
+        { icon: "clinic" as IconName, name: "Klinik utama" },
+        { icon: "kit" as IconName, name: "Klinik pratama" },
       ],
+    },
+    {
+      label: "Laboratorium",
+      items: [{ icon: "flask" as IconName, name: "Laboratorium" }],
     },
   ],
-  photoAlt: "Petugas rumah sakit berpakaian bedah bekerja di depan beberapa monitor di ruang kontrol",
-  photoCaption: "Petugas Anda tetap bekerja di SIMRS seperti biasa. Kirimannya kami yang jaga.",
+  simrs: {
+    label: "Apa pun kondisi SIMRS-nya",
+    /** Dirangkai jadi: "Bisa untuk SIMRS lama, buatan sendiri, maupun vendor yang sudah tidak aktif." */
+    lead: "Bisa untuk",
+    conditions: ["SIMRS lama", "buatan sendiri", "vendor yang sudah tidak aktif"],
+  },
+} as const;
+
+/** Section "Masalah": pembaca mengenali kondisinya sendiri. Ikon harus benda yang langsung dikenali. */
+export const problems = {
+  kicker: "Masalah",
+  title: "Apakah ini terjadi di faskes Anda?",
+  closing: `Jika satu saja terasa familiar, itulah yang diselesaikan ${site.productName}.`,
+  items: [
+    {
+      icon: "docAlert" as IconName,
+      photo: "problem-incomplete" as ImageName,
+      photoAlt: "Petugas berjas putih memeriksa data di dua monitor komputer",
+      title: "Sudah terhubung, tapi data yang terkirim belum lengkap",
+      text: "Bridging sudah berjalan, tapi faskes tetap berisiko kena teguran.",
+    },
+    {
+      icon: "keyboard" as IconName,
+      photo: "problem-retype" as ImageName,
+      photoAlt: "Tangan petugas mengetik di keyboard, stetoskop di atas meja",
+      title: "Staf mengetik ulang data ke aplikasi lain",
+      text: "Pekerjaan dobel setiap hari, dan rawan salah ketik.",
+    },
+    {
+      icon: "search" as IconName,
+      photo: "problem-unknown" as ImageName,
+      photoAlt: "Dua petugas berjas putih menelusuri data di layar komputer",
+      title: "Tidak tahu data mana yang gagal terkirim dan kenapa",
+      text: "Kekurangannya baru ketahuan saat ada pemeriksaan.",
+    },
+    {
+      icon: "hourglass" as IconName,
+      photo: "problem-vendor" as ImageName,
+      photoAlt: "Petugas memegang kepala dengan cemas di depan laptop",
+      title: "Vendor SIMRS lambat atau sudah tidak aktif",
+      text: "Tidak ada yang menyesuaikan sistem saat aturan SATUSEHAT berubah.",
+    },
+  ],
 } as const;
 
 export const flow = {
-  kicker: "Cara kerja",
-  title: "Satu jalur data, dari SIMRS Anda ke SATUSEHAT.",
+  kicker: `Cara Kerja`,
+  title: "Membaca, mapping, mengirim. Otomatis setiap hari.",
   nodes: [
     {
       icon: "hospital" as IconName,
@@ -138,98 +143,94 @@ export const flow = {
     },
     {
       icon: "link" as IconName,
-      name: site.productName,
-      detail: "Konektor di server Anda, dijaga tim kami",
-      points: ["Pemetaan kode", "Kirim ulang otomatis", "Pemantauan harian"],
+      name: `${site.productName}`,
+      detail: "Solusi sistem gateway",
+      points: ["Mapping data ke kode standar", "Dashboard kepatuhan"],
     },
     {
       icon: "shield" as IconName,
       name: "SATUSEHAT",
+      /** Simbol resmi SATUSEHAT (dipotong dari logo milik Kemenkes RI), menggantikan ikon 3D. */
+      logo: { src: "/images/satusehat-symbol.png", width: 73, height: 73 },
       detail: "Platform Kementerian Kesehatan RI",
       points: ["Satu-satunya tujuan kiriman"],
     },
   ],
-  coverageLabel: "Layanan yang ikut terkirim",
-  coverage: ["Rawat jalan", "IGD", "Rawat inap", "Farmasi dan obat", "Laboratorium"],
-  simrsNote: "Bekerja dengan SIMRS dari vendor, SIMRS buatan sendiri, maupun SIMRS yang vendornya sudah tidak aktif.",
+  /** Label di garis penghubung diagram: faskes → Gateway, lalu Gateway → SATUSEHAT. */
+  links: ["Hanya dibaca", "Dikirim otomatis"],
+  coverageLabel: "Data yang ikut terkirim",
+  coverage: ["Rawat jalan", "IGD", "Rawat inap", "Farmasi dan obat", "Laboratorium", "Dan yang lainnya"],
+  simrsNote:
+    "Bisa dipasang pada SIMRS dari vendor, SIMRS buatan sendiri, maupun SIMRS yang vendornya sudah tidak aktif.",
 } as const;
 
 export const processSteps = {
   kicker: "Tahapan kerja sama",
-  title: "Jelas sejak obrolan pertama.",
+  title: "Dari pemasangan pertama sampai data terkirim lengkap setiap hari.",
   steps: [
     {
-      title: "Konsultasi awal",
-      duration: "30 menit",
-      text: "Kita lihat bersama posisi integrasi fasilitas Anda saat ini. Gratis.",
+      title: "Cek kepatuhan",
+      text: "Melihat bersama posisi kepatuhan SATUSEHAT fasilitas Anda saat ini.",
     },
     {
-      title: "Audit",
-      duration: "1 sampai 2 minggu",
-      text: "Pemeriksaan SIMRS dan kualitas data, ditutup laporan tertulis.",
-    },
-    {
-      title: "Proposal",
-      duration: "sekitar 1 minggu",
-      text: "Ruang lingkup, jadwal, dan biaya yang pasti. Tanpa biaya tersembunyi.",
+      title: "Audit sistem dan data",
+      text: "Laporan kondisi, celah, dan rekomendasi.",
     },
     {
       title: "Implementasi",
-      duration: "8 sampai 10 minggu",
-      text: "Pemasangan, pemetaan kode, uji coba, lalu go-live bertahap.",
+      text: "Pemasangan, mapping data, uji coba, go-live bertahap, dan pelatihan.",
     },
-    { title: "Pendampingan", duration: "berkelanjutan", text: "Pemantauan harian, perbaikan, dan laporan bulanan." },
+    {
+      title: "Pemeliharaan",
+      text: "Pembaruan sistem, penanganan gangguan, dan laporan kepatuhan bulanan.",
+    },
   ],
 } as const;
 
 export const security = {
   kicker: "Perlindungan data pasien",
-  title: "Data pasien adalah amanah. Kami memperlakukannya begitu.",
-  photoAlt: "Rak server dengan lampu indikator menyala di ruang data",
+  title: "Data pasien terlindungi dari SIMRS sampai SATUSEHAT.",
+  /** Jalur data di panel kiri: dari database utama sampai SATUSEHAT. */
+  path: {
+    label: "Jalur data pasien",
+    nodes: [
+      { kind: "db", name: "Database utama SIMRS", detail: "Dipakai pelayanan, tidak disentuh" },
+      { kind: "replica", name: "Database replika", detail: "Salinan yang dibaca XGATE" },
+      { kind: "gateway", name: `${site.productName} Gateway`, detail: "Membaca dan memproses data" },
+      { kind: "satusehat", name: "SATUSEHAT", detail: "Satu-satunya tujuan data" },
+    ],
+    links: ["Disalin otomatis", "Hanya dibaca, tercatat", "Dikirim lewat jalur aman"],
+  },
   points: [
     {
       icon: "lock" as IconName,
-      title: "Akses baca saja",
-      text: "Konektor tidak bisa mengubah atau menghapus data di SIMRS Anda.",
+      title: "Hanya membaca dari replika",
+      text: "Data dibaca dari salinan database SIMRS, bukan database utama, jadi SIMRS tetap aman dan lancar.",
     },
     {
       icon: "server" as IconName,
-      title: "Dipasang di server rumah sakit",
-      text: "Data tidak disimpan di server kami. Satu-satunya tujuan kiriman adalah SATUSEHAT.",
+      title: "Satu tujuan: SATUSEHAT",
+      text: "Data pasien hanya diproses untuk dikirim ke SATUSEHAT, tidak dipakai untuk keperluan lain.",
     },
     {
       icon: "shield" as IconName,
-      title: "Akses terbatas dan tercatat",
-      text: "Setiap akses tim kami lewat jalur aman dan tercatat di log.",
+      title: "Akses aman dan tercatat",
+      text: "Akses ke database SIMRS melalui jalur aman, dan setiap akses tercatat.",
     },
     {
       icon: "document" as IconName,
       title: "Perjanjian sesuai UU PDP",
-      text: "Hak dan kewajiban kedua pihak atas data pribadi ditulis jelas sejak awal.",
+      text: "Faskes tetap menjadi pengendali data. Hak dan kewajiban kedua pihak ditulis sejak awal.",
     },
   ],
 } as const;
 
-export const about = {
-  kicker: "Siapa yang mengerjakan",
-  title: "Anda tahu persis siapa yang bertanggung jawab.",
-  bio: `${site.productName} dijalankan oleh ${site.parentBrand}. Implementasi dipimpin langsung oleh ${site.founder.name}, ${site.founder.role.toLowerCase()}, yang berpengalaman membangun arsitektur sistem di industri keuangan yang diatur ketat dan di sistem informasi pelayanan publik.`,
-  promise: "Satu penanggung jawab dari audit sampai pendampingan. Bukan nomor tiket.",
-  photoPlaceholder: "Foto menyusul",
-  linkedin: "Profil LinkedIn",
-} as const;
-
 export const contact = {
-  kicker: "Konsultasi gratis",
-  title: "Ketahui posisi integrasi SATUSEHAT fasilitas Anda dalam 30 menit.",
+  kicker: "Cek kepatuhan gratis",
+  title: "Ketahui posisi kepatuhan SATUSEHAT fasilitas Anda dalam 30 menit.",
   subtitle:
-    "Tanpa biaya dan tanpa komitmen. Anda pulang dengan gambaran jelas: apa yang sudah aman, apa yang tertinggal, dan langkah perbaikannya.",
+    "Tanpa biaya dan tanpa komitmen. Anda mendapat gambaran jelas: apa yang sudah aman, apa yang tertinggal, dan langkah perbaikannya.",
   outcomes: ["Apa yang sudah aman", "Apa yang masih tertinggal", "Langkah perbaikannya"],
-  pioneer: {
-    title: "Program Mitra Perintis",
-    text: "Untuk tiga fasilitas kesehatan pertama: audit gratis dan harga khusus, dengan izin menjadikan hasilnya studi kasus.",
-    slots: (filled: number) => `${3 - filled} dari 3 slot masih terbuka`,
-  },
   quick: {
     whatsapp: "Chat via WhatsApp",
     calendar: "Pilih jadwal sendiri",
@@ -263,7 +264,7 @@ export const contact = {
   },
   waMessage: (f: Record<string, string>) =>
     [
-      `Halo ${site.productName}, saya ingin menjadwalkan konsultasi integrasi SATUSEHAT.`,
+      `Halo ${site.parentBrand}, saya ingin menjadwalkan cek kepatuhan SATUSEHAT dengan ${site.productName}.`,
       "",
       `Nama: ${f.name}`,
       `Jabatan: ${f.role}`,

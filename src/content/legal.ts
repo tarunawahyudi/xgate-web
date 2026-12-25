@@ -64,13 +64,12 @@ export const privacy: { title: string; description: string; intro: string; secti
 export const terms: { title: string; description: string; intro: string; sections: Block[] } = {
   title: "Syarat & Ketentuan",
   description: `Syarat penggunaan situs ${site.productName} oleh ${site.parentBrand}.`,
-  intro: `Dengan memakai situs ini, Anda menyetujui ketentuan berikut. Situs ini adalah situs informasi layanan ${site.productName} milik ${site.parentBrand}.`,
+  intro: `Dengan memakai situs ini, Anda menyetujui ketentuan berikut. Situs ini adalah situs informasi solusi ${site.productName} milik ${site.parentBrand}.`,
   sections: [
     {
       heading: "Isi situs",
       body: [
         "Informasi di situs ini bersifat umum dan dapat berubah tanpa pemberitahuan. Ruang lingkup, jadwal, dan biaya layanan yang mengikat hanya yang tertulis dalam penawaran dan perjanjian resmi.",
-        "Angka pada tampilan Monitor Kepatuhan dan simulasi demo adalah ilustrasi, bukan data fasilitas mana pun.",
         "Informasi regulasi disertai tautan ke sumber resmi. Untuk keputusan kepatuhan, selalu rujuk dokumen resmi Kementerian Kesehatan.",
       ],
     },
@@ -104,7 +103,7 @@ export const thanks = {
   stepsTitle: "Langkah berikutnya",
   steps: [
     { code: "1", title: "Kami menghubungi Anda", text: "Lewat WhatsApp, untuk menyepakati jadwal 30 menit." },
-    { code: "2", title: "Konsultasi bersama", text: "Kita lihat posisi integrasi SATUSEHAT fasilitas Anda saat ini." },
+    { code: "2", title: "Cek kepatuhan bersama", text: "Kita lihat posisi kepatuhan SATUSEHAT fasilitas Anda saat ini." },
     {
       code: "3",
       title: "Anda menerima ringkasan",

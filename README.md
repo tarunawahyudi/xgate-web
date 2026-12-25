@@ -8,14 +8,14 @@ Butuh Node.js 22 atau lebih baru.
 
 ```bash
 npm install
-npm run dev          # http://localhost:3000/xgate/
+npm run dev          # http://localhost:3000/
 ```
 
 | Skrip | Fungsi |
 | --- | --- |
 | `npm run dev` | Server pengembangan. |
 | `npm run build` | Static export ke `out/`. |
-| `npm run serve` | Menyajikan `out/` di http://localhost:4173/xgate/ (meniru basePath, dengan gzip). |
+| `npm run serve` | Menyajikan `out/` di http://localhost:4173/ (dengan gzip). |
 | `npm run lint` / `typecheck` / `format` | ESLint, `tsc --noEmit`, Prettier. |
 | `npm test` | Playwright (desktop + mobile) terhadap hasil build. Jalankan `npm run build` dulu. Sekali saja: `npm run test:install`. |
 | `npm run lhci` / `lhci:desktop` | Lighthouse CI mobile / desktop terhadap `out/`. Laporan di `.lighthouseci/`. |
@@ -55,36 +55,34 @@ Proteksi spam: honeypot dan batas waktu pengisian minimal 2,5 detik, tanpa reCAP
 
 Opsional dan ramah privasi, dimuat setelah interaksi pertama sehingga tidak memengaruhi skor Lighthouse. Isi `site.analytics`:
 
-- Plausible: `provider: "plausible"`, `domain: "naluris.com"`.
+- Plausible: `provider: "plausible"`, `domain: "xgate.id"`.
 - Umami: `provider: "umami"`, `scriptSrc`, `websiteId`.
 
 CSP di `vercel.ts` otomatis mengizinkan origin skrip yang dipilih. Setiap elemen `data-cta` mengirim event klik.
 
 ## Deploy ke Vercel
 
-1. Import repo di Vercel (atau `vercel` dari CLI; perbarui dulu dengan `npm i -g vercel@latest`). Framework terdeteksi sebagai Next.js; build `npm run build`. Konfigurasi ada di `vercel.ts`: header keamanan, CSP, cache gambar, redirect `/` ke basePath, dan rewrite `/robots.txt`.
+1. Import repo di Vercel (atau `vercel` dari CLI; perbarui dulu dengan `npm i -g vercel@latest`). Framework terdeteksi sebagai Next.js; build `npm run build`. Konfigurasi ada di `vercel.ts`: header keamanan, CSP, dan cache gambar.
 2. Environment variable (opsional):
 
    | Variabel | Default | Kegunaan |
    | --- | --- | --- |
-   | `NEXT_PUBLIC_BASE_PATH` | `/xgate` | Subpath situs. Isi string kosong untuk deploy di root domain/subdomain. |
-   | `NEXT_PUBLIC_SITE_URL` | `https://naluris.com/xgate` | URL kanonik (canonical, OG, sitemap, JSON-LD). Tanpa garis miring di akhir. |
+   | `NEXT_PUBLIC_BASE_PATH` | kosong | Subpath situs. Isi hanya bila tidak dideploy di root domain. |
+   | `NEXT_PUBLIC_SITE_URL` | `https://xgate.id` | URL kanonik (canonical, OG, sitemap, JSON-LD). Tanpa garis miring di akhir. |
 
-Pilihan alamat:
+Pasang domain `xgate.id` di proyek Vercel ini. Situs disajikan di root domain, tanpa environment variable tambahan.
 
-- **`naluris.com/xgate` dengan naluris.com milik situs lain:** deploy proyek ini (default basePath `/xgate`), lalu di proyek naluris.com tambahkan rewrite `"/xgate/:path*"` ke `https://<proyek-ini>.vercel.app/xgate/:path*`. Salin baris `Disallow` dan `Sitemap` dari `out/robots.txt` ke robots.txt naluris.com, karena crawler hanya membaca robots.txt di root domain.
-- **Proyek ini memegang naluris.com:** pasang domain di proyek ini. Root dialihkan ke `/xgate/` dan `/robots.txt` disajikan otomatis.
-- **Subdomain (mis. xgate.naluris.com):** set `NEXT_PUBLIC_BASE_PATH=""` dan `NEXT_PUBLIC_SITE_URL=https://xgate.naluris.com`.
+Untuk deploy di subpath, isi `NEXT_PUBLIC_BASE_PATH` (mis. `/xgate`) dan sertakan subpath itu di `NEXT_PUBLIC_SITE_URL`. `npm run serve` membutuhkan `BASE_PATH` dengan nilai yang sama.
 
 Deploy preview: set `NEXT_PUBLIC_SITE_URL` ke URL preview agar URL OG tidak menunjuk ke produksi.
 
-**Hosting sendiri:** `npm run build`, lalu unggah isi `out/` ke folder `xgate/` di server statis mana pun. Tambahkan header keamanan dari `vercel.ts` ke konfigurasi server.
+**Hosting sendiri:** `npm run build`, lalu unggah isi `out/` ke root server statis mana pun. Tambahkan header keamanan dari `vercel.ts` ke konfigurasi server.
 
 ## Setelah live
 
-1. Google Search Console: tambahkan properti, isi `site.googleSiteVerification`, deploy ulang, lalu kirim `https://naluris.com/xgate/sitemap.xml`.
+1. Google Search Console: tambahkan properti, isi `site.googleSiteVerification`, deploy ulang, lalu kirim `https://xgate.id/sitemap.xml`.
 2. Bing Webmaster Tools: isi `site.bingSiteVerification` (atau impor dari Search Console), lalu kirim sitemap yang sama.
-3. Uji pratinjau tautan di WhatsApp dan LinkedIn (gambar OG ada di `/xgate/opengraph-image`).
+3. Uji pratinjau tautan di WhatsApp dan LinkedIn (gambar OG ada di `/opengraph-image`).
 
 ## Struktur
 

@@ -17,11 +17,13 @@ export const common = {
   },
   whatsappFloat: "Chat dengan kami via WhatsApp",
   footer: {
-    tagline: "Layanan integrasi SIMRS dan SIMKlinik ke SATUSEHAT untuk rumah sakit dan klinik di Indonesia.",
-    product: `Layanan dari ${site.parentBrand}`,
-    navTitle: "Halaman",
-    contactTitle: "Kontak",
-    disclaimer: `${site.productName} adalah layanan ${site.parentBrand} dan bukan bagian dari Kementerian Kesehatan Republik Indonesia. SATUSEHAT adalah platform milik Kementerian Kesehatan RI.`,
+    tagline:
+      "Solusi integrasi SATUSEHAT untuk rumah sakit, klinik, dan laboratorium, tanpa ganti SIMRS yang sudah dipakai.",
+    product: `Solusi dari ${site.parentBrand}`,
+    contactTitle: "Hubungi kami",
+    whatsappLabel: "WhatsApp",
+    emailLabel: "Email",
+    addressLabel: "Alamat",
     copyright: (year: number) => `© ${year} ${site.parentBrand}. Hak cipta dilindungi.`,
   },
 } as const;

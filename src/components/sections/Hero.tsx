@@ -41,7 +41,7 @@ export function Hero() {
                 {hero.ctaPrimary}
               </CtaButton>
               <a
-                href={sectionHref("layanan")}
+                href={sectionHref("mengapa")}
                 data-cta="hero-layanan"
                 className="group inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-2 font-bold text-ink transition-colors hover:text-brand-700 active:text-brand-800"
               >

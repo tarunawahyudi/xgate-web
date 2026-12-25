@@ -26,6 +26,73 @@ const glyphs = {
       { d: "M10.5 21h4v4h-4ZM22 21h4v4h-4ZM33.5 21h4v4h-4ZM10.5 29h4v4h-4ZM33.5 29h4v4h-4ZM20 32h8v11h-8Z" },
     ],
   },
+  /** Dokumen bertanda seru: data yang terkirim belum lengkap. */
+  docAlert: {
+    shapes: [{ d: "M10 3h19l11 11v28a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z" }],
+    details: [
+      { d: "M14 15h11M14 22h19", stroke: true },
+      { d: "M23.5 28v6", stroke: true },
+      { d: "M21.7 39.3a1.8 1.8 0 1 1 3.6 0 1.8 1.8 0 0 1-3.6 0Z" },
+    ],
+  },
+  /** Keyboard: staf mengetik ulang. */
+  keyboard: {
+    shapes: [{ d: "M3 14a3 3 0 0 1 3-3h36a3 3 0 0 1 3 3v21a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3Z" }],
+    details: [
+      {
+        d: "M8 16h5v4.5H8ZM15.5 16h5v4.5h-5ZM23 16h5v4.5h-5ZM30.5 16h5v4.5h-5ZM38 16h3v4.5h-3ZM8 23h5v4.5H8ZM15.5 23h5v4.5h-5ZM23 23h5v4.5h-5ZM30.5 23h5v4.5h-5ZM38 23h3v4.5h-3ZM14 30h20v4H14Z",
+      },
+    ],
+  },
+  /** Kaca pembesar bertanda tanya: tidak tahu data mana yang gagal. */
+  search: {
+    shapes: [
+      { d: "M20 3a17 17 0 1 1 0 34 17 17 0 0 1 0-34Z" },
+      { d: "M31.5 34.3 34.3 31.5 45 42.2a2 2 0 0 1 0 2.8l-.1.1a2 2 0 0 1-2.8 0Z" },
+    ],
+    details: [
+      { d: "M15 15a5 5 0 1 1 6.8 4.7c-1.1.4-1.8 1.4-1.8 2.6v1.2", stroke: true },
+      { d: "M18.2 29.2a1.8 1.8 0 1 1 3.6 0 1.8 1.8 0 0 1-3.6 0Z" },
+    ],
+  },
+  /** Jam pasir: vendor lambat. */
+  hourglass: {
+    shapes: [
+      { d: "M8 3h32v5H8Z" },
+      { d: "M8 40h32v5H8Z" },
+      { d: "M11 8h26c0 8.5-6 12.5-9.5 16 3.5 3.5 9.5 7.5 9.5 16H11c0-8.5 6-12.5 9.5-16C17 20.5 11 16.5 11 8Z" },
+    ],
+    details: [
+      { d: "M16.5 12.5h15c-1.6 3.3-4.6 5.7-7.5 8-2.9-2.3-5.9-4.7-7.5-8Z" },
+      { d: "M17 37c1.6-3.2 4.4-5 7-6 2.6 1 5.4 2.8 7 6Z" },
+    ],
+  },
+  /** RSUD: gedung pemerintahan (atap segitiga, pilar) dengan palang. */
+  civic: {
+    shapes: [{ d: "M24 4 44 14.5V18H4v-3.5Z" }, { d: "M7 20h34v19H7Z" }, { d: "M4 40.5h40V45H4Z" }],
+    details: [
+      { d: "M10.5 23h3.5v13h-3.5ZM34 23h3.5v13H34Z" },
+      { d: "M22.3 23.5h3.4v3.6h3.6v3.4h-3.6v3.6h-3.4v-3.6h-3.6v-3.4h3.6Z" },
+    ],
+  },
+  /** Klinik utama: bangunan kecil beratap pelana, palang di dinding, pintu. */
+  clinic: {
+    shapes: [{ d: "M24 5 43 19.5V43a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V19.5Z" }],
+    details: [{ d: "M22.2 17h3.6v3.8h3.8v3.6h-3.8v3.8h-3.6v-3.8h-3.8v-3.6h3.8Z" }, { d: "M19.5 33h9v12h-9Z" }],
+  },
+  /** Klinik pratama: tas P3K, layanan kesehatan tingkat pertama. */
+  kit: {
+    shapes: [
+      { d: "M16.5 8a3 3 0 0 1 3-3h9a3 3 0 0 1 3 3v6h-4V9h-7v5h-4Z" },
+      { d: "M5 17a3 3 0 0 1 3-3h32a3 3 0 0 1 3 3v24a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3Z" },
+    ],
+    details: [{ d: "M21.5 20.5h5v6h6v5h-6v6h-5v-6h-6v-5h6Z" }],
+  },
+  /** Laboratorium: labu Erlenmeyer dengan cairan. */
+  flask: {
+    shapes: [{ d: "M17 4h14v4h-2.5v10.5l12.3 19.6A4.5 4.5 0 0 1 37 45H11a4.5 4.5 0 0 1-3.8-6.9l12.3-19.6V8H17Z" }],
+    details: [{ d: "M14.6 32h18.8", stroke: true }, { d: "M20 37.5a2 2 0 1 1 0 .01ZM27.5 39a1.6 1.6 0 1 1 0 .01Z" }],
+  },
   link: {
     shapes: [
       { d: "M5 15a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3Z" },

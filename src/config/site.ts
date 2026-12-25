@@ -6,19 +6,21 @@
 export const site = {
   productName: "XGATE",
   parentBrand: "Naluris",
-  tagline: "Layanan integrasi SIMRS dan SIMKlinik ke SATUSEHAT",
+  tagline: "Solusi integrasi SATUSEHAT tanpa ganti SIMRS",
   /** URL kanonik produksi. Bisa ditimpa env NEXT_PUBLIC_SITE_URL (mis. untuk preview Vercel). */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://naluris.com/xgate",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://xgate.id",
   /**
-   * Subpath deploy. Isi "" (lewat env NEXT_PUBLIC_BASE_PATH="") jika dideploy
-   * di root domain/subdomain. Default "/xgate" untuk naluris.com/xgate.
+   * Subpath deploy. Default "" karena situs berada di root xgate.id.
+   * Isi env NEXT_PUBLIC_BASE_PATH (mis. "/xgate") hanya jika dideploy di subpath.
    */
-  basePath: process.env.NEXT_PUBLIC_BASE_PATH ?? "/xgate",
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH ?? "",
   locale: "id_ID",
   /** TODO(isi): format internasional tanpa "+", contoh 6281234567890 */
   whatsappNumber: "62XXXXXXXXXXX",
   whatsappMessage: "Halo XGATE, saya dari [nama RS/klinik]. Saya ingin konsultasi integrasi SATUSEHAT.",
-  email: "halo@naluris.com",
+  email: "halo@xgate.id",
+  /** TODO(verifikasi): ejaan "Penggarahan" */
+  address: "Penggarahan, Jakarta Selatan",
   /** TODO(isi): tautan Cal.com / Google Calendar booking (opsional) */
   calendarUrl: "",
   /** TODO(isi): endpoint form (Web3Forms/Formspree). Kosong = fallback WhatsApp */
@@ -32,8 +34,6 @@ export const site = {
     photo: "",
   },
   parentUrl: "https://naluris.com",
-  /** Jumlah slot Program Mitra Perintis yang sudah terisi (0–3). Perbarui saat ada mitra. */
-  pioneerSlotsFilled: 0,
   /** TODO(isi): kode verifikasi Search Console & Bing Webmaster */
   googleSiteVerification: "",
   bingSiteVerification: "",
@@ -41,7 +41,7 @@ export const site = {
   /**
    * Analitik ramah privasi, dimuat setelah interaksi pertama.
    * provider: "" (mati) | "plausible" | "umami".
-   * TODO(isi): plausible → domain (mis. "naluris.com"); umami → scriptSrc + websiteId.
+   * TODO(isi): plausible → domain (mis. "xgate.id"); umami → scriptSrc + websiteId.
    */
   analytics: {
     provider: "" as "" | "plausible" | "umami",

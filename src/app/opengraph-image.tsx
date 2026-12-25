@@ -37,7 +37,7 @@ export default function OgImage() {
           Solusi Integrasi SATUSEHAT tanpa ganti sistem yang sudah ada
         </span>
         <span style={{ fontSize: 30, color: "#DCE6FE", maxWidth: 960 }}>
-          Layanan integrasi untuk rumah sakit dan klinik: audit, pemetaan kode, go-live, dan pemantauan harian.
+          Data dari SIMRS yang sudah dipakai terkirim otomatis dan lengkap, dengan dashboard kepatuhan.
         </span>
       </div>
 

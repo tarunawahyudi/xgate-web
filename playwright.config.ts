@@ -14,10 +14,10 @@ export default defineConfig({
     { name: "mobile", use: { ...devices["iPhone 13"], browserName: "chromium" } },
     { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
   ],
-  // Menguji hasil build statis (out/) di bawah basePath, seperti produksi.
+  // Menguji hasil build statis (out/) di root, seperti produksi.
   webServer: {
     command: `node scripts/serve-static.mjs ${PORT}`,
-    url: `http://localhost:${PORT}/xgate/`,
+    url: `http://localhost:${PORT}/`,
     reuseExistingServer: !process.env.CI,
   },
 });

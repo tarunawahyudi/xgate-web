@@ -45,7 +45,7 @@ export function serviceJsonLd() {
     serviceType: "Integrasi SIMRS ke Platform SATUSEHAT",
     category: "Integrasi data kesehatan",
     description:
-      "Layanan integrasi SATUSEHAT untuk rumah sakit dan klinik: audit, pemetaan kode, dan go-live bertahap dari SIMRS yang sudah dipakai, termasuk IGD dan rawat inap, lalu pendampingan dengan pemantauan kiriman harian.",
+      "Solusi integrasi SATUSEHAT untuk rumah sakit dan klinik: XGATE Gateway dipasang pada SIMRS yang sudah dipakai, mengirim data otomatis dan lengkap, dengan dashboard kepatuhan, implementasi, dan pemeliharaan bulanan oleh Naluris.",
     url: absoluteUrl("/"),
     areaServed: { "@type": "Country", name: "Indonesia" },
     audience: { "@type": "Audience", audienceType: "Rumah sakit, klinik, dan laboratorium" },

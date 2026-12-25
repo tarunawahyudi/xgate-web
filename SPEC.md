@@ -24,12 +24,12 @@ export const site = {
   productName: "Simpul",                 // nama produk, bisa diganti
   parentBrand: "Naluris",                // brand induk
   tagline: "Integrasi SATUSEHAT tanpa ganti SIMRS",
-  url: "https://naluris.com/simpul",     // URL kanonik produksi
-  basePath: "/simpul",                    // kosongkan jika dideploy di root domain/subdomain
+  url: "https://xgate.id",               // URL kanonik produksi
+  basePath: "",                           // isi hanya jika dideploy di subpath
   locale: "id_ID",
   whatsappNumber: "62XXXXXXXXXXX",       // ISI: format internasional tanpa +
   whatsappMessage: "Halo, saya dari [nama RS/klinik]. Saya ingin cek kepatuhan SATUSEHAT.",
-  email: "halo@naluris.com",
+  email: "halo@xgate.id",
   calendarUrl: "",                        // ISI: tautan Cal.com/Google Calendar booking (opsional)
   formEndpoint: "",                       // ISI: endpoint form (lihat bagian 11)
   founder: {
@@ -45,7 +45,7 @@ export const site = {
 **Aturan penamaan (wajib):**
 - Jangan pernah memakai "SATUSEHAT" sebagai nama produk atau di dalam logo. SATUSEHAT hanya boleh muncul sebagai **keterangan** ("integrasi SATUSEHAT", "terkirim ke SATUSEHAT").
 - Jangan memakai logo, ilustrasi, atau elemen visual resmi SATUSEHAT / Kementerian Kesehatan.
-- Footer wajib memuat disclaimer: *"{productName} adalah produk {parentBrand} dan bukan bagian dari Kementerian Kesehatan Republik Indonesia. SATUSEHAT adalah platform milik Kementerian Kesehatan RI."*
+- Halaman Syarat & Ketentuan wajib memuat disclaimer (dilepas dari footer atas keputusan pemilik): *"{productName} adalah produk {parentBrand} dan bukan bagian dari Kementerian Kesehatan Republik Indonesia. SATUSEHAT adalah platform milik Kementerian Kesehatan RI."*
 
 ---
 
@@ -79,7 +79,7 @@ Tidak ada CMS, tidak ada database. Konten disimpan sebagai data TypeScript di `s
 | `/syarat-ketentuan` | Syarat penggunaan situs singkat |
 | `not-found` | Halaman 404 custom dengan karakter brand (garis EKG yang "flatline" lalu kembali berdetak) dan tautan kembali |
 
-Situs harus bisa dideploy di **subpath** (`naluris.com/simpul`) melalui `basePath` dari konfigurasi, maupun di root domain/subdomain.
+Situs dideploy di root domain `xgate.id`, dan tetap bisa dideploy di **subpath** melalui `basePath` dari konfigurasi.
 
 ---
 
@@ -289,7 +289,7 @@ CTA di bawah: **"Mau lihat dengan data rumah sakit Anda? Jadwalkan demo."**
 
 ### 7.8 Sebelum vs sesudah
 **H2:** Bedanya terasa sejak minggu pertama.
-
+   
 Komponen perbandingan dua kolom bergaya **dua lembar rekam medis berdampingan**: kiri "Sebelum" (abu-abu, tanda silang halus), kanan "Sesudah" (hijau, tanda centang). Di mobile: toggle tab "Sebelum / Sesudah" (segmented control ala iOS).
 
 | Sebelum | Sesudah |
@@ -381,7 +381,6 @@ Dua jalur berdampingan:
 - Logo + tagline + "Sebuah produk {parentBrand}" (tautan ke naluris.com).
 - Kolom tautan: Cara Kerja, Manfaat, Keamanan, FAQ, Kebijakan Privasi, Syarat & Ketentuan.
 - Kontak: email, WhatsApp.
-- Disclaimer wajib (bagian 1).
 - Hak cipta dengan tahun otomatis.
 
 ### 7.16 Elemen global
@@ -609,5 +608,5 @@ Elemen 3D opsional (hanya jika tidak menurunkan skor), demo interaktif mini, pol
 - [ ] WCAG AA, navigasi keyboard, reduced motion dihormati.
 - [ ] Form berfungsi (endpoint atau fallback WhatsApp) dan mengarah ke `/terima-kasih`.
 - [ ] Ganti nama produk, nomor WA, dan URL cukup dari `src/config/site.ts`.
-- [ ] Disclaimer "bukan bagian dari Kementerian Kesehatan RI" ada di footer.
+- [ ] Disclaimer "bukan bagian dari Kementerian Kesehatan RI" ada di halaman Syarat & Ketentuan.
 - [ ] Tidak ada klaim palsu: tidak ada testimoni, logo klien, angka, atau sertifikasi karangan.

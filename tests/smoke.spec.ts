@@ -25,9 +25,18 @@ for (const path of pages) {
   });
 }
 
-test("disclaimer Kemenkes ada di footer", async ({ page }) => {
+test("disclaimer Kemenkes ada di Syarat & Ketentuan", async ({ page }) => {
+  await page.goto(`${base}/syarat-ketentuan/`);
+  await expect(page.locator("main")).toContainText("bukan bagian dari Kementerian Kesehatan Republik Indonesia");
+});
+
+test("tautan jangkar footer menuju section yang ada", async ({ page }) => {
   await page.goto(`${base}/`);
-  await expect(page.locator("footer")).toContainText("bukan bagian dari Kementerian Kesehatan Republik Indonesia");
+  const hrefs = await page
+    .locator('footer nav a[href*="#"]')
+    .evaluateAll((els) => els.map((e) => e.getAttribute("href")!));
+  expect(hrefs.length).toBeGreaterThan(0);
+  for (const href of hrefs) await expect(page.locator(`section#${href.split("#")[1]}`)).toHaveCount(1);
 });
 
 test("semua tautan WhatsApp mengarah ke wa.me dengan pesan", async ({ page }) => {

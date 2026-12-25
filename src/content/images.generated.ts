@@ -33,6 +33,46 @@ export const images = {
       2000
     ]
   },
+  "problem-incomplete": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "problem-retype": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "problem-unknown": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "problem-vendor": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
+  },
   "server-rack": {
     "width": 2000,
     "height": 1325,
