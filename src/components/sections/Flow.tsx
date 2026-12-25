@@ -5,7 +5,7 @@ import { flow } from "@/content/landing";
 import { asset } from "@/lib/links";
 
 /*
- * Diagram alur: Fasilitas → XGATE Gateway → SATUSEHAT.
+ * Diagram alur: Fasilitas → XGATE → SATUSEHAT.
  * Tiap simpul berupa ilustrasi benda nyata (gedung + monitor SIMRS, server berlogo XGATE,
  * awan platform bersimbol SATUSEHAT), dihubungkan garis putus-putus yang bergerak searah data.
  * Ilustrasi digambar khusus dengan palet logo; ukurannya tetap 240×170 agar ketiganya sejajar.
@@ -49,8 +49,8 @@ function FacilityArt() {
   );
 }
 
-/** Server XGATE Gateway: lemari server navy dengan pelat logo X. */
-function GatewayArt() {
+/** Server XGATE: lemari server navy dengan pelat logo X. */
+function XgateArt() {
   return (
     <div className="relative max-w-full" style={{ width: W, height: H }}>
       <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} className="max-w-full" aria-hidden="true">
@@ -136,8 +136,8 @@ function Check() {
 }
 
 export function Flow() {
-  const [facility, gateway, platform] = flow.nodes;
-  const arts = [<FacilityArt key="f" />, <GatewayArt key="g" />, <PlatformArt key="p" logo={platform.logo} />];
+  const [facility, xgate, platform] = flow.nodes;
+  const arts = [<FacilityArt key="f" />, <XgateArt key="g" />, <PlatformArt key="p" logo={platform.logo} />];
   return (
     <section id="cara-kerja" aria-labelledby="cara-kerja-title" className="py-20 md:py-28">
       <Container>
@@ -146,7 +146,7 @@ export function Flow() {
         </SectionHeading>
 
         <ol className="mt-12 grid lg:mt-16 lg:grid-cols-[1fr_minmax(110px,150px)_1fr_minmax(110px,150px)_1fr]">
-          {[facility, gateway, platform].map((n, i) => (
+          {[facility, xgate, platform].map((n, i) => (
             <li key={n.name} className="contents">
               {i > 0 && <Link label={flow.links[i - 1]} />}
               <div className="flex flex-col items-center text-center">

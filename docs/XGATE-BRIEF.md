@@ -14,6 +14,8 @@
 
 ## 2. Komponen XGATE
 
+> **Internal.** "XGATE Gateway" adalah istilah internal untuk software-nya. Di website dan materi untuk klien, cukup sebut **XGATE** sebagai satu layanan integrasi SATUSEHAT. Jangan memisahkan software dan layanan implementasi.
+
 | Komponen | Isi | Kepemilikan |
 | --- | --- | --- |
 | **XGATE Gateway** | Software yang membaca data dari SIMRS faskes, merapikannya sesuai standar nasional, mengirimkannya ke SATUSEHAT, mencoba ulang jika gagal, dan menampilkan dashboard kepatuhan | Milik XGATE. Faskes mendapat hak pakai selama berlangganan |

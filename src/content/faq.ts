@@ -13,7 +13,7 @@ export const faq = {
   items: [
     {
       q: "Apa itu XGATE?",
-      a: "XGATE adalah solusi integrasi SATUSEHAT untuk fasilitas kesehatan. Isinya dua: XGATE Gateway, software yang membaca data dari SIMRS, merapikannya sesuai standar nasional, lalu mengirimkannya ke SATUSEHAT, serta layanan untuk memasang dan memeliharanya.",
+      a: "XGATE adalah layanan integrasi SATUSEHAT untuk fasilitas kesehatan. XGATE menghubungkan SIMRS yang sudah Anda pakai ke SATUSEHAT, sehingga data pelayanan terkirim otomatis dan lengkap setiap hari. Pemasangan sampai pemeliharaannya kami tangani.",
     },
     {
       q: "Apa bedanya dengan bridging SATUSEHAT biasa?",
@@ -33,11 +33,11 @@ export const faq = {
     },
     {
       q: "Berapa biayanya?",
-      a: "Biaya bergantung pada kondisi SIMRS dan cakupan data, sehingga ditentukan setelah audit. Ada dua komponen: implementasi yang dibayar sekali dalam beberapa termin, dan pemeliharaan bulanan dengan kontrak tahunan yang sudah termasuk hak pakai XGATE Gateway.",
+      a: "Biaya bergantung pada kondisi SIMRS dan cakupan data, sehingga ditentukan setelah audit. Implementasi dibayar sekali dalam beberapa termin, lalu ada biaya pemeliharaan bulanan dengan kontrak tahunan.",
     },
     {
       q: "Apakah data pasien aman?",
-      a: "XGATE Gateway hanya membaca data dari salinan (replika) database SIMRS, bukan database utama. Aksesnya melalui jalur aman dan tercatat, dan data hanya diproses untuk dikirim ke SATUSEHAT. Hak dan kewajiban tertuang dalam perjanjian pemrosesan data sesuai UU Pelindungan Data Pribadi.",
+      a: "XGATE hanya membaca data dari salinan (replika) database SIMRS, bukan database utama. Aksesnya melalui jalur aman dan tercatat, dan data hanya diproses untuk dikirim ke SATUSEHAT. Hak dan kewajiban tertuang dalam perjanjian pemrosesan data sesuai UU Pelindungan Data Pribadi.",
     },
     {
       q: "Kalau ada data yang gagal terkirim, siapa yang memperbaiki?",
@@ -45,7 +45,7 @@ export const faq = {
     },
     {
       q: "Bagaimana jika aturan SATUSEHAT berubah?",
-      a: "Selama berlangganan pemeliharaan bulanan, XGATE Gateway diperbarui setiap kali spesifikasi SATUSEHAT berubah.",
+      a: "Selama berlangganan pemeliharaan bulanan, XGATE diperbarui setiap kali spesifikasi SATUSEHAT berubah.",
     },
     {
       q: "Apakah bisa untuk klinik?",
@@ -53,7 +53,7 @@ export const faq = {
     },
     {
       q: "Apa yang perlu kami siapkan?",
-      a: "Akses baca ke database SIMRS, akun SATUSEHAT fasilitas Anda, dan satu orang penghubung dari tim Anda. XGATE Gateway disarankan dipasang di server milik faskes. Jika belum ada, server bisa kami sediakan.",
+      a: "Akses baca ke database SIMRS, akun SATUSEHAT fasilitas Anda, dan satu orang penghubung dari tim Anda. XGATE disarankan dipasang di server milik faskes. Jika belum ada, server bisa kami sediakan.",
     },
     {
       q: "Apakah XGATE produk resmi Kementerian Kesehatan?",

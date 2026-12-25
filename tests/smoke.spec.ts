@@ -25,6 +25,11 @@ for (const path of pages) {
   });
 }
 
+test("istilah internal Gateway tidak tampil ke klien", async ({ page }) => {
+  await page.goto(`${base}/`);
+  expect(await page.content()).not.toMatch(/gateway/i);
+});
+
 test("disclaimer Kemenkes ada di Syarat & Ketentuan", async ({ page }) => {
   await page.goto(`${base}/syarat-ketentuan/`);
   await expect(page.locator("main")).toContainText("bukan bagian dari Kementerian Kesehatan Republik Indonesia");

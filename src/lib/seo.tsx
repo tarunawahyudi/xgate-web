@@ -45,7 +45,7 @@ export function serviceJsonLd() {
     serviceType: "Integrasi SIMRS ke Platform SATUSEHAT",
     category: "Integrasi data kesehatan",
     description:
-      "Solusi integrasi SATUSEHAT untuk rumah sakit dan klinik: XGATE Gateway dipasang pada SIMRS yang sudah dipakai, mengirim data otomatis dan lengkap, dengan dashboard kepatuhan, implementasi, dan pemeliharaan bulanan.",
+      "Layanan integrasi SATUSEHAT untuk rumah sakit dan klinik. XGATE terhubung dengan SIMRS yang sudah dipakai dan mengirim data otomatis dan lengkap, dengan dashboard kepatuhan dan pemeliharaan bulanan.",
     url: absoluteUrl("/"),
     areaServed: { "@type": "Country", name: "Indonesia" },
     audience: { "@type": "Audience", audienceType: "Rumah sakit, klinik, dan laboratorium" },

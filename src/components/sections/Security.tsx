@@ -9,7 +9,7 @@ type NodeKind = (typeof security.path.nodes)[number]["kind"];
 
 /** Penanda tiap titik jalur: ikon 3D untuk database, logo asli untuk XGATE dan SATUSEHAT. */
 function NodeMark({ kind }: { kind: NodeKind }) {
-  if (kind === "gateway") {
+  if (kind === "xgate") {
     return (
       <span className="grid size-12 shrink-0 place-items-center rounded-[14px] bg-white">
         <Logo variant="symbol" className="h-6 w-7" />

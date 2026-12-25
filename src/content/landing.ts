@@ -4,7 +4,7 @@ import type { ImageName } from "@/content/images.generated";
 
 /**
  * Copy halaman utama. Ubah teks di sini, bukan di komponen.
- * Acuan: docs/XGATE-BRIEF.md. XGATE adalah SOLUSI (XGATE Gateway + layanan),
+ * Acuan: docs/XGATE-BRIEF.md. XGATE adalah satu LAYANAN integrasi. Jangan sebut "XGATE Gateway" (istilah internal),
  * berdiri sendiri tanpa brand induk. Pakai "kami" untuk penyedia, bukan "Tim XGATE".
  * Tidak ada angka statistik: belum ada data pelanggan yang bisa dirujuk (R-17).
  */
@@ -144,7 +144,7 @@ export const flow = {
     {
       icon: "link" as IconName,
       name: `${site.productName}`,
-      detail: "Solusi sistem gateway",
+      detail: "Layanan integrasi SATUSEHAT",
       points: ["Mapping data ke kode standar", "Dashboard kepatuhan"],
     },
     {
@@ -156,7 +156,7 @@ export const flow = {
       points: ["Satu-satunya tujuan kiriman"],
     },
   ],
-  /** Label di garis penghubung diagram: faskes → Gateway, lalu Gateway → SATUSEHAT. */
+  /** Label di garis penghubung diagram: faskes → XGATE, lalu XGATE → SATUSEHAT. */
   links: ["Hanya dibaca", "Dikirim otomatis"],
   coverageLabel: "Data yang ikut terkirim",
   coverage: ["Rawat jalan", "IGD", "Rawat inap", "Farmasi dan obat", "Laboratorium", "Dan yang lainnya"],
@@ -196,7 +196,7 @@ export const security = {
     nodes: [
       { kind: "db", name: "Database utama SIMRS", detail: "Dipakai pelayanan, tidak disentuh" },
       { kind: "replica", name: "Database replika", detail: "Salinan yang dibaca XGATE" },
-      { kind: "gateway", name: `${site.productName} Gateway`, detail: "Membaca dan memproses data" },
+      { kind: "xgate", name: site.productName, detail: "Membaca dan memproses data" },
       { kind: "satusehat", name: "SATUSEHAT", detail: "Satu-satunya tujuan data" },
     ],
     links: ["Disalin otomatis", "Hanya dibaca, tercatat", "Dikirim lewat jalur aman"],
