@@ -14,12 +14,11 @@ export const site = {
    */
   basePath: process.env.NEXT_PUBLIC_BASE_PATH ?? "",
   locale: "id_ID",
-  /** TODO(isi): format internasional tanpa "+", contoh 6281234567890 */
-  whatsappNumber: "62XXXXXXXXXXX",
+  /** Format internasional tanpa "+", contoh 6281234567890. */
+  whatsappNumber: "6287876220034",
   whatsappMessage: "Halo XGATE, saya dari [nama RS/klinik]. Saya ingin konsultasi integrasi SATUSEHAT.",
   email: "halo@xgate.id",
-  /** TODO(verifikasi): ejaan "Penggarahan" */
-  address: "Penggarahan, Jakarta Selatan",
+  address: "Pesanggrahan, Jakarta Selatan",
   /** TODO(isi): tautan Cal.com / Google Calendar booking (opsional) */
   calendarUrl: "",
   founder: {

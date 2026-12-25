@@ -4,10 +4,8 @@ Semua `TODO(isi)` dan `TODO(verifikasi)` dikumpulkan di sini (SPEC 15.3). Hampir
 
 ## Wajib sebelum live
 
-- [ ] `site.whatsappNumber`: nomor WhatsApp asli, format `62xxxxxxxxxx`. Saat ini placeholder `62XXXXXXXXXXX`, jadi semua tombol WA belum berfungsi.
 - [ ] Form: isi `.env` (dan environment variable di Vercel) sesuai `.env.example`, verifikasi domain `xgate.id` di Resend, lalu kirim satu isian percobaan.
 - [ ] Form: ganti key uji Turnstile dengan key produksi. Key uji selalu lolos, jadi tidak menahan bot.
-- [ ] TODO(verifikasi) `site.address`: pastikan ejaan "Penggarahan, Jakarta Selatan" (tampil di footer).
 - [ ] TODO(isi) Nama badan hukum pengelola situs untuk Kebijakan Privasi dan Syarat & Ketentuan. Sekarang hanya tertulis "XGATE".
 - [ ] TODO(verifikasi) Kebijakan Privasi dan Syarat & Ketentuan (`src/content/legal.ts`): tinjau oleh penasihat hukum. Teks merujuk UU 27/2022 (PDP) dan ditulis netral, tetapi belum diperiksa ahli hukum.
 - [ ] TODO(verifikasi) Poin sanksi 2026 di section Regulasi (`src/content/regulation.ts`): belum ditautkan ke surat resmi penjatuhan sanksi. Sekarang dasar hukumnya ditautkan ke Permenkes 24/2022 Pasal 42 (PDF JDIH Kemenkes). Tambahkan tautan surat/edaran resmi bila sudah ada, atau lunakkan kalimatnya.
