@@ -69,7 +69,7 @@ CSP di `vercel.ts` otomatis mengizinkan origin skrip yang dipilih. Setiap elemen
 
 ## Deploy ke Vercel
 
-1. Import repo di Vercel (atau `vercel` dari CLI; perbarui dulu dengan `npm i -g vercel@latest`). Framework terdeteksi sebagai Next.js; build `npm run build`. Konfigurasi ada di `vercel.ts`: header keamanan, CSP, dan cache gambar.
+1. Import repo di Vercel (atau `vercel` dari CLI; perbarui dulu dengan `npm i -g vercel@latest`). Framework terdeteksi sebagai Next.js; build `npm run build`. Konfigurasi ada di `vercel.ts`: header keamanan, CSP, cache gambar, dan region fungsi (`sin1`, Singapura).
 2. Environment variable: isi semua variabel form di atas (dengan key Turnstile produksi). Yang berikut opsional:
 
    | Variabel | Default | Kegunaan |

@@ -39,6 +39,7 @@ const config: VercelConfig = {
   framework: "nextjs",
   buildCommand: "npm run build",
   trailingSlash: true,
+  regions: ["sin1"],
   redirects: basePath ? [{ source: "/", destination: `${basePath}/`, permanent: false }] : [],
   // Crawler mencari robots.txt di root domain. Berlaku bila proyek ini memegang
   // root domain; jika root domain milik situs lain, salin isinya ke sana (lihat README).
