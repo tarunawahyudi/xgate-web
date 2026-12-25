@@ -2,10 +2,9 @@ import { routes, type VercelConfig } from "@vercel/config/v1";
 import { site } from "./src/config/site.ts";
 
 /**
- * Konfigurasi Vercel. Situs berupa static export (out/) dari Next.js.
+ * Konfigurasi Vercel. Halaman statis dari Next.js, ditambah satu fungsi untuk /api/kontak.
  * - Default: deploy di root domain (xgate.id).
  * - NEXT_PUBLIC_BASE_PATH diisi (mis. "/xgate"): root domain dialihkan ke subpath itu.
- * Header keamanan di sini karena `headers()` Next.js tidak berlaku untuk static export.
  */
 const basePath = site.basePath;
 
@@ -17,15 +16,17 @@ const analyticsOrigin =
       ? new URL(site.analytics.scriptSrc).origin
       : "";
 
+const turnstileOrigin = "https://challenges.cloudflare.com";
+
 const csp = [
   "default-src 'self'",
   // Next.js menyisipkan skrip inline untuk hidrasi; analitik opsional.
-  `script-src 'self' 'unsafe-inline' ${analyticsOrigin}`.trim(),
+  `script-src 'self' 'unsafe-inline' ${turnstileOrigin} ${analyticsOrigin}`.trim(),
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
-  `connect-src 'self' https://api.web3forms.com https://formspree.io ${analyticsOrigin}`.trim(),
-  "frame-src https://www.youtube-nocookie.com",
+  `connect-src 'self' ${analyticsOrigin}`.trim(),
+  `frame-src ${turnstileOrigin} https://www.youtube-nocookie.com`,
   "media-src 'self' https:",
   "object-src 'none'",
   "base-uri 'self'",

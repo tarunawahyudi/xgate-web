@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { site } from "../src/config/site";
 import { faq } from "../src/content/faq";
 
@@ -74,26 +74,72 @@ test.describe("form konsultasi", () => {
     await expect(form.getByText(/nomor WhatsApp yang valid/)).toBeVisible();
   });
 
-  test("fallback WhatsApp: membuka wa.me berisi isian lalu ke /terima-kasih", async ({ page, context }) => {
-    test.skip(!!site.formEndpoint, "endpoint form aktif");
+  /** Widget Turnstile tiruan: langsung memberi token yang diminta. */
+  async function stubTurnstile(page: Page, token: string | null) {
+    await page.route("https://challenges.cloudflare.com/**", (route) =>
+      route.fulfill({
+        contentType: "text/javascript",
+        body: `window.turnstile = { render: (_, o) => { ${token ? `setTimeout(() => o.callback("${token}"), 0);` : ""} return "w"; }, remove() {} };`,
+      }),
+    );
+  }
+
+  async function fillAndSubmit(page: Page, facility = "RS Contoh") {
     await page.goto(`${base}/`);
     const form = page.locator("#kontak form");
     await form.locator('[name="name"]').fill("Dr. Uji Coba");
     await form.locator('[name="role"]').fill("Direktur");
-    await form.locator('[name="facility"]').fill("RS Contoh");
+    await form.locator('[name="facility"]').fill(facility);
     await form.locator('[name="city"]').fill("Semarang");
     await form.locator('[name="whatsapp"]').fill("0812 3456 7890");
+    await form.getByLabel(/SIMRS yang dipakai/).selectOption("SIMRS Khanza");
     await page.waitForTimeout(2700); // batas waktu minimal pengisian (anti-spam)
-    const popupPromise = context.waitForEvent("page");
     await form.getByRole("button", { name: /Jadwalkan Konsultasi/ }).click();
-    const popup = await popupPromise;
-    // wa.me bisa langsung dialihkan ke api.whatsapp.com; yang penting isiannya terbawa.
-    const url = decodeURIComponent(popup.url().replace(/\+/g, " "));
-    expect(url).toMatch(/wa\.me|whatsapp\.com/);
-    expect(url).toContain("RS/Klinik: RS Contoh");
-    expect(url).toContain("WhatsApp: 6281234567890");
-    await popup.close();
+    return form;
+  }
+
+  test("terkirim ke email lalu ke /terima-kasih, tanpa membuka WhatsApp", async ({ page, context }) => {
+    await stubTurnstile(page, "token-valid");
+    const sent = page.waitForRequest((r) => r.url().includes("/api/kontak"));
+    await fillAndSubmit(page);
+    expect((await sent).postDataJSON()).toMatchObject({ simrs: "SIMRS Khanza" });
     await expect(page).toHaveURL(/\/terima-kasih\/$/);
+    expect(context.pages()).toHaveLength(1);
+  });
+
+  test("tidak terkirim sebelum captcha selesai", async ({ page }) => {
+    await stubTurnstile(page, null);
+    const form = await fillAndSubmit(page);
+    await expect(form.getByText(/Selesaikan verifikasi keamanan/)).toBeVisible();
+  });
+
+  test("captcha ditolak server: pesan jelas dan isian tidak hilang", async ({ page }) => {
+    await stubTurnstile(page, "token-palsu");
+    const form = await fillAndSubmit(page);
+    await expect(form.getByText(/Verifikasi keamanan tidak berhasil/)).toBeVisible();
+    await expect(form.locator('[name="name"]')).toHaveValue("Dr. Uji Coba");
+  });
+
+  test("Resend gagal: menawarkan alamat email", async ({ page }) => {
+    await stubTurnstile(page, "token-valid");
+    const form = await fillAndSubmit(page, "RESEND-GAGAL");
+    await expect(form.getByText(/Formulir gagal terkirim/)).toContainText(site.email);
+  });
+
+  test("skrip captcha terblokir: pesan jelas", async ({ page }) => {
+    await page.route("https://challenges.cloudflare.com/**", (route) => route.abort());
+    const form = await fillAndSubmit(page);
+    await expect(form.getByText(/Verifikasi keamanan gagal dimuat/)).toBeVisible();
+  });
+
+  test("API menolak isian tidak valid dan permintaan tanpa token", async ({ request }) => {
+    const lead = { name: "A", role: "B", facility: "C", city: "D", whatsapp: "081234567890", simrs: "" };
+    const post = (data: unknown) => request.post(`${base}/api/kontak/`, { data });
+    expect((await post({ ...lead, whatsapp: "123", token: "token-valid" })).status()).toBe(400);
+    expect((await post({ ...lead, name: "x".repeat(121), token: "token-valid" })).status()).toBe(400);
+    expect((await post(lead)).status()).toBe(403);
+    expect((await post({ ...lead, token: "token-palsu" })).status()).toBe(403);
+    expect((await post({ ...lead, token: "token-valid" })).status()).toBe(200);
   });
 });
 

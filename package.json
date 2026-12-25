@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "serve": "node scripts/serve-static.mjs 4173",
+    "serve": "next start -p 4173",
     "lint": "eslint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

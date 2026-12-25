@@ -1,6 +1,6 @@
 # XGATE: landing page
 
-Landing page integrasi SIMRS ke SATUSEHAT. Next.js 16 (App Router), TypeScript strict, Tailwind v4, diekspor statis (`out/`) dan siap dideploy ke Vercel.
+Landing page integrasi SIMRS ke SATUSEHAT. Next.js 16 (App Router), TypeScript strict, Tailwind v4. Semua halaman statis, ditambah satu route server untuk form (`/api/kontak`). Siap dideploy ke Vercel.
 
 ## Menjalankan
 
@@ -8,17 +8,18 @@ Butuh Node.js 22 atau lebih baru.
 
 ```bash
 npm install
+cp .env.example .env  # lalu isi nilainya
 npm run dev          # http://localhost:3000/
 ```
 
 | Skrip | Fungsi |
 | --- | --- |
 | `npm run dev` | Server pengembangan. |
-| `npm run build` | Static export ke `out/`. |
-| `npm run serve` | Menyajikan `out/` di http://localhost:4173/ (dengan gzip). |
+| `npm run build` | Build produksi ke `.next/`. |
+| `npm run serve` | Menyajikan hasil build di http://localhost:4173/. |
 | `npm run lint` / `typecheck` / `format` | ESLint, `tsc --noEmit`, Prettier. |
-| `npm test` | Playwright (desktop + mobile) terhadap hasil build. Jalankan `npm run build` dulu. Sekali saja: `npm run test:install`. |
-| `npm run lhci` / `lhci:desktop` | Lighthouse CI mobile / desktop terhadap `out/`. Laporan di `.lighthouseci/`. |
+| `npm test` | Playwright (desktop + mobile) terhadap hasil build. Jalankan `npm run build` dulu, dengan `.env` yang memuat site key Turnstile. Resend dan Turnstile memakai tiruan, jadi tidak ada email terkirim. Sekali saja: `npm run test:install`. |
+| `npm run lhci` / `lhci:desktop` | Lighthouse CI mobile / desktop terhadap hasil build. Laporan di `.lighthouseci/`. |
 | `npm run images` | Mengoptimalkan foto `assets/photos/*.jpg` jadi AVIF + WebP. |
 | `npm run icons` | Membuat ulang favicon dan ikon PWA dari `brand/logo-mark*.svg`. |
 
@@ -41,15 +42,21 @@ Semua nilai yang belum ada tercatat di `TODO.md`.
 
 Jangan memakai logo atau aset resmi SATUSEHAT maupun Kemenkes.
 
-## Form "Cek Kepatuhan Gratis"
+## Form konsultasi
 
-Tanpa konfigurasi, form membuka WhatsApp berisi isian lalu pindah ke `/terima-kasih/`. Untuk mengirim ke email:
+Browser mengirim isian ke `/api/kontak`. Route itu memvalidasi isian, memeriksa token Cloudflare Turnstile, lalu mengirim email lewat Resend. Semua konfigurasinya di `.env` (salin dari `.env.example`):
 
-- **Web3Forms (disarankan, gratis):** daftar di web3forms.com, lalu isi `formEndpoint: "https://api.web3forms.com/submit"` dan `formAccessKey: "<access key>"`. Access key ini memang publik.
-- **Formspree:** isi `formEndpoint: "https://formspree.io/f/<id>"`.
-- **Endpoint lain:** isi `formEndpoint`, lalu tambahkan domainnya ke `connect-src` di `vercel.ts` (CSP).
+| Variabel | Kegunaan |
+| --- | --- |
+| `RESEND_API_KEY` | API key Resend. |
+| `CONTACT_FROM_EMAIL` | Alamat pengirim. Domainnya harus terverifikasi di Resend. |
+| `CONTACT_TO_EMAIL` | Penerima isian form, pisahkan dengan koma bila lebih dari satu. |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Site key Turnstile. Dibaca saat build. |
+| `TURNSTILE_SECRET_KEY` | Secret key Turnstile. |
 
-Proteksi spam: honeypot dan batas waktu pengisian minimal 2,5 detik, tanpa reCAPTCHA.
+Key Turnstile di `.env.example` adalah key uji Cloudflare yang selalu lolos. **Wajib diganti di produksi**, karena dengan key itu captcha tidak melindungi apa pun.
+
+Bila email tidak sampai, lihat log server dengan awalan `[kontak]`. Lapisan anti-spam lain: honeypot dan batas waktu pengisian minimal 2,5 detik.
 
 ## Analitik
 
@@ -63,20 +70,20 @@ CSP di `vercel.ts` otomatis mengizinkan origin skrip yang dipilih. Setiap elemen
 ## Deploy ke Vercel
 
 1. Import repo di Vercel (atau `vercel` dari CLI; perbarui dulu dengan `npm i -g vercel@latest`). Framework terdeteksi sebagai Next.js; build `npm run build`. Konfigurasi ada di `vercel.ts`: header keamanan, CSP, dan cache gambar.
-2. Environment variable (opsional):
+2. Environment variable: isi semua variabel form di atas (dengan key Turnstile produksi). Yang berikut opsional:
 
    | Variabel | Default | Kegunaan |
    | --- | --- | --- |
    | `NEXT_PUBLIC_BASE_PATH` | kosong | Subpath situs. Isi hanya bila tidak dideploy di root domain. |
    | `NEXT_PUBLIC_SITE_URL` | `https://xgate.id` | URL kanonik (canonical, OG, sitemap, JSON-LD). Tanpa garis miring di akhir. |
 
-Pasang domain `xgate.id` di proyek Vercel ini. Situs disajikan di root domain, tanpa environment variable tambahan.
+Pasang domain `xgate.id` di proyek Vercel ini. Situs disajikan di root domain.
 
-Untuk deploy di subpath, isi `NEXT_PUBLIC_BASE_PATH` (mis. `/xgate`) dan sertakan subpath itu di `NEXT_PUBLIC_SITE_URL`. `npm run serve` membutuhkan `BASE_PATH` dengan nilai yang sama.
+Untuk deploy di subpath, isi `NEXT_PUBLIC_BASE_PATH` (mis. `/xgate`) dan sertakan subpath itu di `NEXT_PUBLIC_SITE_URL`.
 
 Deploy preview: set `NEXT_PUBLIC_SITE_URL` ke URL preview agar URL OG tidak menunjuk ke produksi.
 
-**Hosting sendiri:** `npm run build`, lalu unggah isi `out/` ke root server statis mana pun. Tambahkan header keamanan dari `vercel.ts` ke konfigurasi server.
+**Hosting sendiri:** butuh server Node.js, bukan hosting statis. Jalankan `npm run build` lalu `npx next start`, dan tambahkan header keamanan dari `vercel.ts` ke konfigurasi server.
 
 ## Setelah live
 
@@ -88,7 +95,7 @@ Deploy preview: set `NEXT_PUBLIC_SITE_URL` ke URL preview agar URL OG tidak menu
 
 ```
 src/
-  app/            rute: beranda, kebijakan-privasi, syarat-ketentuan, terima-kasih, 404,
+  app/            rute: api/kontak (form), beranda, kebijakan-privasi, syarat-ketentuan, terima-kasih, 404,
                   sitemap, robots, manifest, OG image, ikon
   components/
     brand/        logo XGATE, ikon 3D, ikon WhatsApp
@@ -99,10 +106,10 @@ src/
   content/        semua copy
   lib/            SEO (JSON-LD), form, analitik, tautan
   styles/         token desain XGATE (warna dari logo, motif bilah miring)
-scripts/          optimasi gambar, ikon, server statis
+scripts/          optimasi gambar, ikon
 tests/            Playwright
 ```
 
 ### Rencana: artikel
 
-Untuk blog nanti, tambahkan `src/app/artikel/[slug]/page.tsx` dengan `generateStaticParams` yang membaca `content/artikel/*.mdx` (via `@next/mdx`), plus `src/app/artikel/page.tsx` untuk indeks. Tambahkan rutenya ke `src/app/sitemap.ts` dan JSON-LD `Article` di `src/lib/seo.tsx`. Static export tetap berlaku.
+Untuk blog nanti, tambahkan `src/app/artikel/[slug]/page.tsx` dengan `generateStaticParams` yang membaca `content/artikel/*.mdx` (via `@next/mdx`), plus `src/app/artikel/page.tsx` untuk indeks. Tambahkan rutenya ke `src/app/sitemap.ts` dan JSON-LD `Article` di `src/lib/seo.tsx`.

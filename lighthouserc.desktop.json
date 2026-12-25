@@ -1,8 +1,8 @@
 {
   "ci": {
     "collect": {
-      "startServerCommand": "node scripts/serve-static.mjs 4174",
-      "startServerReadyPattern": "Serving out/",
+      "startServerCommand": "npx next start -p 4174",
+      "startServerReadyPattern": "Ready in",
       "url": [
         "http://localhost:4174/",
         "http://localhost:4174/kebijakan-privasi/",

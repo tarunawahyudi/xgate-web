@@ -30,6 +30,21 @@ test("disclaimer Kemenkes ada di Syarat & Ketentuan", async ({ page }) => {
   await expect(page.locator("main")).toContainText("bukan bagian dari Kementerian Kesehatan Republik Indonesia");
 });
 
+test("tombol WhatsApp melayang menampilkan teks saat hover dan fokus keyboard", async ({ page, isMobile }) => {
+  test.skip(isMobile, "tombol hanya tampil di desktop");
+  await page.goto(`${base}/`);
+  const button = page.locator('[data-cta="float-whatsapp"]');
+  const label = button.getByText("Chat dengan kami via WhatsApp");
+  await expect(label).toBeHidden();
+  await button.hover();
+  await expect(label).toBeVisible();
+  await page.mouse.move(0, 0);
+  await expect(label).toBeHidden();
+  await page.keyboard.press("Tab");
+  await button.focus();
+  await expect(label).toBeVisible();
+});
+
 test("tautan jangkar footer menuju section yang ada", async ({ page }) => {
   await page.goto(`${base}/`);
   const hrefs = await page

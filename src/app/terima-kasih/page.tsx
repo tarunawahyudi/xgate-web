@@ -17,7 +17,6 @@ export default function ThankYou() {
           {thanks.title}
         </h1>
         <p className="mt-5 text-lg text-ink-soft">{thanks.text}</p>
-        <p className="mt-2 text-[0.9375rem] text-ink-soft">{thanks.waNote}</p>
 
         <h2 className="mt-12 text-[0.9375rem] font-bold">{thanks.stepsTitle}</h2>
         <ol className="mt-4 grid gap-3 sm:grid-cols-3">

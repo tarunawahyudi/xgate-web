@@ -4,7 +4,7 @@ import { site } from "@/config/site";
  * Teks kebijakan privasi & syarat penggunaan (ringkas).
  * TODO(verifikasi): tinjau oleh penasihat hukum sebelum produksi.
  */
-export const legalUpdated = "8 Desember 2026";
+export const legalUpdated = "25 Desember 2026";
 
 type Block = { heading: string; body: string[] };
 
@@ -38,7 +38,9 @@ export const privacy: { title: string; description: string; intro: string; secti
     {
       heading: "Pihak yang terlibat",
       body: [
-        "Isian formulir dapat dikirim melalui layanan formulir pihak ketiga ke email tim kami, atau melalui WhatsApp jika Anda memilih jalur itu. Layanan tersebut hanya meneruskan data, bukan memakainya untuk tujuan lain.",
+        "Isian formulir dikirim ke email kami melalui Resend, layanan pengiriman email.",
+        "Formulir dilindungi Cloudflare Turnstile untuk membedakan manusia dari bot. Untuk itu Cloudflare memproses data teknis seperti alamat IP dan informasi browser Anda.",
+        "Jika Anda menghubungi kami lewat WhatsApp, percakapan itu diproses oleh WhatsApp.",
       ],
     },
     {
@@ -99,7 +101,6 @@ export const terms: { title: string; description: string; intro: string; section
 export const thanks = {
   title: "Terima kasih. Permintaan Anda sudah kami terima.",
   text: "Kami menghubungi Anda dalam 1 hari kerja untuk menjadwalkan konsultasi.",
-  waNote: "Jika Anda mengirim lewat WhatsApp, pastikan pesannya sudah terkirim di aplikasi WhatsApp.",
   stepsTitle: "Langkah berikutnya",
   steps: [
     { code: "1", title: "Kami menghubungi Anda", text: "Lewat WhatsApp, untuk menyepakati jadwal 30 menit." },

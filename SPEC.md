@@ -30,7 +30,6 @@ export const site = {
   whatsappMessage: "Halo, saya dari [nama RS/klinik]. Saya ingin cek kepatuhan SATUSEHAT.",
   email: "halo@xgate.id",
   calendarUrl: "",                        // ISI: tautan Cal.com/Google Calendar booking (opsional)
-  formEndpoint: "",                       // ISI: endpoint form (lihat bagian 11)
   founder: {
     name: "Taruna Wahyudi",
     role: "Pendiri & Lead Engineer",
@@ -53,7 +52,7 @@ export const site = {
 | --- | --- |
 | Framework | **Next.js** versi stabil terbaru, **App Router**, TypeScript strict |
 | Styling | **Tailwind CSS** versi stabil terbaru, design tokens di CSS variables (bagian 5) |
-| Rendering | **Static Site Generation**. Semua halaman pre-render saat build. Gunakan `output: "export"` jika form tidak butuh server; jika butuh route handler untuk form, gunakan SSG + satu route handler saja |
+| Rendering | **Static Site Generation**. Semua halaman pre-render saat build. SSG + satu route handler untuk form |
 | Font | `next/font` (self-hosted, `display: swap`, subset `latin`) |
 | Gambar | `next/image` + file AVIF/WebP lokal di `public/images` (jangan hotlink ke Unsplash/Pexels) |
 | Ikon | `lucide-react` (import per ikon) + ikon SVG custom. **Dilarang emoji sebagai ikon** |
@@ -489,10 +488,9 @@ Siapkan struktur agar mudah menambah artikel blog di fase berikutnya (`/artikel/
 
 ## 11. Formulir & konversi
 
-- Form di section CTA: validasi di sisi klien (HTML5 + pesan error inline yang jelas dalam Bahasa Indonesia), field wajib ditandai, format nomor WA divalidasi.
-- Pengiriman form: ke `formEndpoint` dari konfigurasi (misalnya Formspree, Web3Forms, atau route handler Next.js yang mengirim email lewat penyedia email). Tulis adapter kecil agar penyedia bisa diganti. Setelah sukses, arahkan ke `/terima-kasih`.
-- **Fallback:** jika `formEndpoint` kosong, tombol kirim membuka WhatsApp dengan pesan terformat berisi isian form.
-- Proteksi spam ringan: honeypot field + batas waktu minimal pengisian. Tanpa reCAPTCHA (berat dan mengganggu skor).
+- Form di section CTA: validasi di sisi klien (HTML5 + pesan error inline yang jelas dalam Bahasa Indonesia), hanya field opsional yang diberi label, format nomor WA divalidasi.
+- Pengiriman form: route handler `/api/kontak` mengirim email lewat Resend. Rahasia hanya di environment variable (`.env.example`). Setelah sukses, arahkan ke `/terima-kasih`.
+- Proteksi spam: Cloudflare Turnstile (diverifikasi di server), honeypot, dan batas waktu minimal pengisian. Skrip Turnstile dimuat saat form mendekati layar agar tidak membebani skor.
 - Semua tombol CTA memakai satu komponen `CtaButton` dengan atribut `data-cta` untuk pelacakan.
 - Analitik: dukung **Plausible** atau **Umami** (ringan, ramah privasi) melalui konfigurasi, dimuat dengan `defer`/`afterInteractive`. Lacak event: klik WhatsApp, klik "Jadwalkan Demo", form terkirim, video diputar. Jika analitik menurunkan skor Lighthouse, muat setelah interaksi pertama.
 
@@ -580,7 +578,7 @@ Setup Next.js + Tailwind + TypeScript, konfigurasi `site.ts`, design tokens, fon
 **Selesai jika:** halaman contoh komponen (`/_dev/ui`, tidak di-build ke produksi atau di-`noindex`) menampilkan semua komponen brand di mobile dan desktop.
 
 ### M2 — Konten & section utama
-Semua section 7.1–7.15 dengan copy final, aset foto (sudah diunduh, dioptimalkan, dicatat), ilustrasi SVG/CSS, animasi denyut, carousel, segmented control, FAQ, form (termasuk fallback WhatsApp), halaman pendukung.
+Semua section 7.1–7.15 dengan copy final, aset foto (sudah diunduh, dioptimalkan, dicatat), ilustrasi SVG/CSS, animasi denyut, carousel, segmented control, FAQ, form, halaman pendukung.
 **Selesai jika:** seluruh landing page tampil lengkap dan rapi di 375, 390, 768, 1024, 1440px.
 
 ### M3 — SEO, performa, aksesibilitas
@@ -604,7 +602,7 @@ Elemen 3D opsional (hanya jika tidak menurunkan skor), demo interaktif mini, pol
 - [ ] Lighthouse 100/100/100/100 mobile dan desktop.
 - [ ] JSON-LD valid, sitemap & robots benar, OG image tampil saat tautan dibagikan di WhatsApp.
 - [ ] WCAG AA, navigasi keyboard, reduced motion dihormati.
-- [ ] Form berfungsi (endpoint atau fallback WhatsApp) dan mengarah ke `/terima-kasih`.
+- [ ] Form berfungsi (email lewat Resend) dan mengarah ke `/terima-kasih`.
 - [ ] Ganti nama produk, nomor WA, dan URL cukup dari `src/config/site.ts`.
 - [ ] Disclaimer "bukan bagian dari Kementerian Kesehatan RI" ada di halaman Syarat & Ketentuan.
 - [ ] Tidak ada klaim palsu: tidak ada testimoni, logo klien, angka, atau sertifikasi karangan.

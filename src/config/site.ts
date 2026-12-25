@@ -22,8 +22,6 @@ export const site = {
   address: "Penggarahan, Jakarta Selatan",
   /** TODO(isi): tautan Cal.com / Google Calendar booking (opsional) */
   calendarUrl: "",
-  /** TODO(isi): endpoint form (Web3Forms/Formspree). Kosong = fallback WhatsApp */
-  formEndpoint: "",
   founder: {
     name: "Taruna Wahyudi",
     role: "Pendiri & Lead Engineer",
@@ -47,8 +45,6 @@ export const site = {
     scriptSrc: "",
     websiteId: "",
   },
-  /** TODO(isi): access key Web3Forms (publik, aman di klien). Dipakai bila formEndpoint = Web3Forms. */
-  formAccessKey: "",
 } as const;
 
 export type Site = typeof site;

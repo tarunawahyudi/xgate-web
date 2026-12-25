@@ -3,11 +3,18 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { WhatsAppIcon } from "@/components/brand/WhatsAppIcon";
+import { Turnstile } from "@/components/ui/Turnstile";
 import { contact } from "@/content/landing";
 import { events, track } from "@/lib/analytics";
-import { formMode, normalizeWhatsapp, submitLead, type Lead } from "@/lib/form";
-import { whatsappUrl } from "@/lib/links";
+import {
+  MAX_FIELD_LENGTH,
+  fieldProblem,
+  leadFields,
+  requiredFields,
+  submitLead,
+  type Field,
+  type Lead,
+} from "@/lib/form";
 
 const f = contact.form;
 
@@ -29,20 +36,19 @@ function Spinner() {
     </svg>
   );
 }
-type Field = keyof Lead;
-const order: Field[] = ["name", "role", "facility", "city", "whatsapp", "simrs"];
-const required: Field[] = ["name", "role", "facility", "city", "whatsapp"];
 const MIN_FILL_MS = 2500;
+const controlCls =
+  "block min-h-12 w-full rounded-[12px] border bg-white px-3.5 text-base text-ink transition outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-600/25";
+const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
 
 function validate(name: Field, value: string): string {
-  if (required.includes(name) && !value.trim()) return f.errors.required;
-  if (name === "whatsapp" && value.trim() && !normalizeWhatsapp(value)) return f.errors.whatsapp;
-  return "";
+  const problem = fieldProblem(name, value);
+  return problem ? f.errors[problem] : "";
 }
 
 /**
- * Form konsultasi. Validasi inline berbahasa Indonesia, honeypot + batas waktu
- * minimal pengisian (tanpa reCAPTCHA). Tanpa endpoint: membuka WhatsApp berisi isian.
+ * Form konsultasi. Isian dikirim ke /api/kontak, yang memeriksa Turnstile lalu mengirim email lewat Resend.
+ * Lapisan anti-spam lain: honeypot dan batas waktu minimal pengisian.
  */
 export function ContactForm() {
   const router = useRouter();
@@ -51,6 +57,9 @@ export function ContactForm() {
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "error">("idle");
   const [message, setMessage] = useState("");
+  const [token, setToken] = useState("");
+  const [captchaFailed, setCaptchaFailed] = useState(!siteKey);
+  const [captchaAttempt, setCaptchaAttempt] = useState(0);
 
   useEffect(() => {
     startedAt.current = Date.now();
@@ -58,7 +67,7 @@ export function ContactForm() {
 
   function onBlur(e: React.FocusEvent<HTMLInputElement>) {
     const name = e.target.name as Field;
-    if (!order.includes(name)) return;
+    if (!leadFields.includes(name)) return;
     const err = validate(name, e.target.value);
     setErrors((prev) => ({ ...prev, [name]: err || undefined }));
   }
@@ -68,14 +77,14 @@ export function ContactForm() {
     const data = new FormData(e.currentTarget);
     if (String(data.get("company_website") ?? "")) return; // honeypot: bot, abaikan diam-diam
 
-    const lead = Object.fromEntries(order.map((k) => [k, String(data.get(k) ?? "").trim()])) as Lead;
+    const lead = Object.fromEntries(leadFields.map((k) => [k, String(data.get(k) ?? "").trim()])) as Lead;
     const nextErrors: Partial<Record<Field, string>> = {};
-    for (const k of order) {
+    for (const k of leadFields) {
       const err = validate(k, lead[k]);
       if (err) nextErrors[k] = err;
     }
     setErrors(nextErrors);
-    const firstInvalid = order.find((k) => nextErrors[k]);
+    const firstInvalid = leadFields.find((k) => nextErrors[k]);
     if (firstInvalid) {
       setStatus("error");
       setMessage(f.errors.summary);
@@ -88,24 +97,22 @@ export function ContactForm() {
       return;
     }
 
-    lead.whatsapp = normalizeWhatsapp(lead.whatsapp) ?? lead.whatsapp;
-
-    if (formMode === "whatsapp") {
-      window.open(whatsappUrl(contact.waMessage(lead)), "_blank", "noopener");
-      track(events.form, { via: "whatsapp" });
-      router.push("/terima-kasih/");
+    if (!token) {
+      setStatus("error");
+      setMessage(captchaFailed ? f.errors.captchaUnavailable : f.errors.captchaPending);
       return;
     }
 
     setStatus("submitting");
     setMessage("");
-    const res = await submitLead(lead);
+    const res = await submitLead(lead, token);
     if (res.ok) {
-      track(events.form, { via: "endpoint" });
+      track(events.form, { via: "email" });
       router.push("/terima-kasih/");
     } else {
       setStatus("error");
-      setMessage(f.errors.network);
+      setMessage(f.errors[res.error]);
+      setCaptchaAttempt((n) => n + 1);
     }
   }
 
@@ -114,9 +121,9 @@ export function ContactForm() {
   return (
     <form ref={formRef} noValidate onSubmit={onSubmit} aria-describedby="form-status" className="grid gap-4">
       <div className="grid gap-4 sm:grid-cols-2">
-        {order.map((name) => {
+        {leadFields.map((name) => {
           const field = f.fields[name];
-          const isRequired = required.includes(name);
+          const isRequired = requiredFields.includes(name);
           const err = errors[name];
           const id = `lead-${name}`;
           return (
@@ -126,24 +133,55 @@ export function ContactForm() {
                 className="flex items-baseline justify-between gap-2 text-[0.9375rem] font-semibold text-ink"
               >
                 {field.label}
-                <span className="text-[0.75rem] font-medium text-ink-soft">{isRequired ? f.required : f.optional}</span>
+                {!isRequired && <span className="text-[0.75rem] font-medium text-ink-soft">{f.optional}</span>}
               </label>
-              <input
-                id={id}
-                name={name}
-                type={name === "whatsapp" ? "tel" : "text"}
-                inputMode={name === "whatsapp" ? "tel" : undefined}
-                autoComplete={field.autoComplete}
-                placeholder={field.placeholder}
-                required={isRequired}
-                aria-required={isRequired}
-                aria-invalid={err ? true : undefined}
-                aria-describedby={err ? `${id}-error` : undefined}
-                onBlur={onBlur}
-                className={`mt-1.5 block min-h-12 w-full rounded-[12px] border bg-white px-3.5 text-base text-ink transition outline-none placeholder:text-ink-soft/60 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/25 ${
-                  err ? "border-[#DC2626]" : "border-line-strong hover:border-brand-600/60"
-                }`}
-              />
+              {name === "simrs" ? (
+                <div className="relative mt-1.5">
+                  <select
+                    id={id}
+                    name={name}
+                    defaultValue=""
+                    className={`${controlCls} appearance-none border-line-strong pr-11 hover:border-brand-600/60`}
+                  >
+                    <option value="">{field.placeholder}</option>
+                    {f.simrsOptions.map((o) => (
+                      <option key={o}>{o}</option>
+                    ))}
+                  </select>
+                  <svg
+                    viewBox="0 0 16 16"
+                    className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-ink-soft"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="m4 6 4 4 4-4"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </div>
+              ) : (
+                <input
+                  id={id}
+                  name={name}
+                  type={name === "whatsapp" ? "tel" : "text"}
+                  inputMode={name === "whatsapp" ? "tel" : undefined}
+                  autoComplete={field.autoComplete}
+                  placeholder={field.placeholder}
+                  maxLength={MAX_FIELD_LENGTH}
+                  required={isRequired}
+                  aria-required={isRequired}
+                  aria-invalid={err ? true : undefined}
+                  aria-describedby={err ? `${id}-error` : undefined}
+                  onBlur={onBlur}
+                  className={`mt-1.5 ${controlCls} placeholder:text-ink-soft/60 ${
+                    err ? "border-[#DC2626]" : "border-line-strong hover:border-brand-600/60"
+                  }`}
+                />
+              )}
               {err && (
                 <p
                   id={`${id}-error`}
@@ -164,6 +202,8 @@ export function ContactForm() {
         <input id="company_website" name="company_website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
+      {siteKey && <Turnstile key={captchaAttempt} siteKey={siteKey} onToken={setToken} onFailed={setCaptchaFailed} />}
+
       <div id="form-status" aria-live="polite" role="status">
         {status === "error" && message && (
           <p className="flex items-start gap-2 rounded-[12px] bg-[#FEE2E2] px-3.5 py-3 text-[0.875rem] font-medium text-[#7F1D1D]">
@@ -179,13 +219,12 @@ export function ContactForm() {
         data-cta="form-submit"
         className="inline-flex min-h-13 items-center justify-center gap-2 rounded-full bg-brand-700 px-6 text-base font-bold text-white shadow-btn transition hover:bg-brand-800 active:scale-[0.98] disabled:bg-brand-700/70"
       >
-        {submitting ? <Spinner /> : formMode === "whatsapp" && <WhatsAppIcon className="size-5" />}
+        {submitting && <Spinner />}
         {submitting ? f.submitting : f.submit}
       </button>
 
       <div className="text-[0.8125rem] leading-relaxed text-ink-soft">
         <p className="font-semibold text-ink">{f.note}</p>
-        {formMode === "whatsapp" && <p>{f.waFallbackNote}</p>}
         <p>
           {f.privacyLead}{" "}
           <Link href="/kebijakan-privasi/" className="font-semibold text-brand-700 underline underline-offset-2">
