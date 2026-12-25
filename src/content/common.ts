@@ -19,11 +19,10 @@ export const common = {
   footer: {
     tagline:
       "Solusi integrasi SATUSEHAT untuk rumah sakit, klinik, dan laboratorium, tanpa ganti SIMRS yang sudah dipakai.",
-    product: `Solusi dari ${site.parentBrand}`,
     contactTitle: "Hubungi kami",
     whatsappLabel: "WhatsApp",
     emailLabel: "Email",
     addressLabel: "Alamat",
-    copyright: (year: number) => `© ${year} ${site.parentBrand}. Hak cipta dilindungi.`,
+    copyright: (year: number) => `© ${year} ${site.productName}. Hak cipta dilindungi.`,
   },
 } as const;

@@ -19,9 +19,9 @@ export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "@id": `${site.parentUrl}/#organization`,
-    name: site.parentBrand,
-    url: site.parentUrl,
+    "@id": `${absoluteUrl("/")}#organization`,
+    name: site.productName,
+    url: absoluteUrl("/"),
     logo: absoluteUrl("/icons/icon-512.png"),
     email: site.email,
     contactPoint: [
@@ -45,11 +45,11 @@ export function serviceJsonLd() {
     serviceType: "Integrasi SIMRS ke Platform SATUSEHAT",
     category: "Integrasi data kesehatan",
     description:
-      "Solusi integrasi SATUSEHAT untuk rumah sakit dan klinik: XGATE Gateway dipasang pada SIMRS yang sudah dipakai, mengirim data otomatis dan lengkap, dengan dashboard kepatuhan, implementasi, dan pemeliharaan bulanan oleh Naluris.",
+      "Solusi integrasi SATUSEHAT untuk rumah sakit dan klinik: XGATE Gateway dipasang pada SIMRS yang sudah dipakai, mengirim data otomatis dan lengkap, dengan dashboard kepatuhan, implementasi, dan pemeliharaan bulanan.",
     url: absoluteUrl("/"),
     areaServed: { "@type": "Country", name: "Indonesia" },
     audience: { "@type": "Audience", audienceType: "Rumah sakit, klinik, dan laboratorium" },
-    provider: { "@id": `${site.parentUrl}/#organization` },
+    provider: { "@id": `${absoluteUrl("/")}#organization` },
     inLanguage: "id",
   };
 }

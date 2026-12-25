@@ -23,14 +23,6 @@ export function Footer() {
           <div className="md:col-span-2 lg:col-span-1">
             <Logo className="h-9 w-auto" title={site.productName} />
             <p className="mt-5 max-w-[38ch] text-[0.9375rem] leading-relaxed text-ink-soft">{t.tagline}</p>
-            <a
-              href={site.parentUrl}
-              target="_blank"
-              rel="noopener"
-              className="mt-2 inline-flex min-h-11 items-center text-[0.9375rem] font-semibold text-brand-700 underline decoration-brand-700/30 underline-offset-4 hover:decoration-brand-700 active:text-brand-800"
-            >
-              {t.product}
-            </a>
           </div>
 
           <nav aria-label="Tautan footer" className="grid grid-cols-2 gap-x-6">

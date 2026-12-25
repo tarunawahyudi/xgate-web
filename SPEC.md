@@ -7,7 +7,7 @@
 
 ## 0. Ringkasan
 
-Bangun **website marketing satu halaman (landing page) + beberapa halaman pendukung** untuk produk **gateway integrasi SIMRS ke Platform SATUSEHAT** milik Naluris.
+Bangun **website marketing satu halaman (landing page) + beberapa halaman pendukung** untuk produk **gateway integrasi SIMRS ke Platform SATUSEHAT**.
 
 - **Target pembaca:** CEO, direktur, owner, dan pimpinan rumah sakit serta klinik di Indonesia. Mereka **non-teknis**, sibuk, membaca dari ponsel (sering dari tautan WhatsApp), dan memutuskan berdasarkan **risiko, biaya, dan kepercayaan**.
 - **Satu tujuan konversi:** pengunjung **menjadwalkan demo / cek kepatuhan gratis** atau **menghubungi via WhatsApp**.
@@ -22,7 +22,6 @@ Nama produk belum final. **Semua nama, kontak, dan tautan wajib diambil dari sat
 ```ts
 export const site = {
   productName: "Simpul",                 // nama produk, bisa diganti
-  parentBrand: "Naluris",                // brand induk
   tagline: "Integrasi SATUSEHAT tanpa ganti SIMRS",
   url: "https://xgate.id",               // URL kanonik produksi
   basePath: "",                           // isi hanya jika dideploy di subpath
@@ -38,14 +37,13 @@ export const site = {
     linkedin: "",                         // ISI
     photo: "/images/founder.avif",        // ISI: foto asli, bukan stok
   },
-  parentUrl: "https://naluris.com",
 } as const;
 ```
 
 **Aturan penamaan (wajib):**
 - Jangan pernah memakai "SATUSEHAT" sebagai nama produk atau di dalam logo. SATUSEHAT hanya boleh muncul sebagai **keterangan** ("integrasi SATUSEHAT", "terkirim ke SATUSEHAT").
 - Jangan memakai logo, ilustrasi, atau elemen visual resmi SATUSEHAT / Kementerian Kesehatan.
-- Halaman Syarat & Ketentuan wajib memuat disclaimer (dilepas dari footer atas keputusan pemilik): *"{productName} adalah produk {parentBrand} dan bukan bagian dari Kementerian Kesehatan Republik Indonesia. SATUSEHAT adalah platform milik Kementerian Kesehatan RI."*
+- Halaman Syarat & Ketentuan wajib memuat disclaimer (dilepas dari footer atas keputusan pemilik): *"{productName} bukan bagian dari Kementerian Kesehatan Republik Indonesia. SATUSEHAT adalah platform milik Kementerian Kesehatan RI."*
 
 ---
 
@@ -183,7 +181,7 @@ Copy di bagian 7 adalah **copy final**. Boleh dipoles sedikit agar pas di layout
 Urutan section di bawah ini wajib. Setiap section punya `id` untuk tautan jangkar.
 
 ### 7.0 Header
-- **Desktop:** logo (bagian 9.1) + nama produk + teks kecil "oleh Naluris"; tautan jangkar: *Cara Kerja · Manfaat · Keamanan · FAQ*; tombol utama **"Jadwalkan Demo"**.
+- **Desktop:** logo (bagian 9.1) + nama produk; tautan jangkar: *Cara Kerja · Manfaat · Keamanan · FAQ*; tombol utama **"Jadwalkan Demo"**.
 - Header transparan di atas hero, berubah menjadi latar putih semi-transparan dengan blur dan border tipis setelah discroll.
 - **Mobile:** logo + tombol menu. Menu terbuka sebagai **bottom sheet** (bukan dropdown) dengan sudut atas membulat, handle bar, dan tautan berukuran besar, terasa seperti aplikasi native.
 
@@ -338,7 +336,7 @@ Kartu menonjol berlatar `--grad-deep`, dengan elemen "gelang pasien" bertuliskan
 
 Layout: foto founder (dari konfigurasi, berbingkai bergaya kartu ID tenaga kesehatan dengan "lanyard" dekoratif CSS) + teks:
 
-> {founder.name} adalah {founder.role} di {parentBrand}. Berpengalaman membangun arsitektur sistem di industri keuangan yang diatur ketat dan sistem informasi pelayanan publik. Setiap implementasi ditangani langsung, sehingga Anda selalu tahu siapa yang bertanggung jawab.
+> {founder.name} adalah {founder.role} di {productName}. Berpengalaman membangun arsitektur sistem di industri keuangan yang diatur ketat dan sistem informasi pelayanan publik. Setiap implementasi ditangani langsung, sehingga Anda selalu tahu siapa yang bertanggung jawab.
 
 Tautan: LinkedIn (dari konfigurasi). **Jangan menambahkan klaim pengalaman lain di luar teks ini.**
 
@@ -378,7 +376,7 @@ Dua jalur berdampingan:
 - **Jalur cepat:** tombol besar **"Chat via WhatsApp"** dan (jika `calendarUrl` diisi) **"Pilih Jadwal Sendiri"**.
 
 ### 7.15 Footer
-- Logo + tagline + "Sebuah produk {parentBrand}" (tautan ke naluris.com).
+- Logo + tagline.
 - Kolom tautan: Cara Kerja, Manfaat, Keamanan, FAQ, Kebijakan Privasi, Syarat & Ketentuan.
 - Kontak: email, WhatsApp.
 - Hak cipta dengan tahun otomatis.
@@ -409,7 +407,7 @@ Dua jalur berdampingan:
 ### 9.1 Logo (custom, SVG)
 Buat logo SVG custom (bukan font ikon, bukan gambar dari internet):
 - **Simbol:** dua titik (simpul) yang dihubungkan oleh garis yang membentuk satu **puncak denyut EKG** di tengahnya, dan keseluruhan bentuk tersusun di dalam kotak membulat bergradasi `--grad-primary`. Garis putih tebal, ujung membulat.
-- **Wordmark:** nama produk dengan Plus Jakarta Sans 800, warna `--green-900`, letter-spacing sedikit rapat; sub-teks "oleh Naluris" kecil.
+- **Wordmark:** nama produk dengan Plus Jakarta Sans 800, warna `--green-900`, letter-spacing sedikit rapat.
 - Sediakan varian: lengkap (simbol + wordmark), simbol saja, versi putih untuk latar gelap.
 - Turunkan menjadi: `favicon.ico`, `icon.svg`, `apple-icon.png` (180px), ikon manifest 192/512px (termasuk versi maskable).
 
@@ -457,12 +455,12 @@ Boleh mengunduh ilustrasi/ikon tambahan dari sumber berlisensi bebas (misalnya u
 ### 10.1 Teknis
 - Metadata lengkap melalui Metadata API Next.js: `title`, `description`, `canonical`, `openGraph`, `twitter`, `robots`, `alternates`, `metadataBase` dari konfigurasi.
 - `lang="id"` pada `<html>`.
-- Title halaman utama: **"Integrasi SATUSEHAT Tanpa Ganti SIMRS | {productName} oleh Naluris"** (≤ 60 karakter jika memungkinkan; sesuaikan).
+- Title halaman utama: **"Integrasi SATUSEHAT Tanpa Ganti SIMRS | {productName}"** (≤ 60 karakter jika memungkinkan; sesuaikan).
 - Meta description (≤ 155 karakter): **"Kirim data SIMRS rumah sakit dan klinik ke SATUSEHAT secara otomatis, termasuk IGD dan rawat inap. Tanpa ganti SIMRS. Cek kepatuhan gratis."**
 - `sitemap.xml` dan `robots.txt` (melalui `app/sitemap.ts` dan `app/robots.ts`), `/terima-kasih` di-`noindex`.
 - **Structured data (JSON-LD):**
-  - `Organization` (Naluris, logo, kontak, URL).
-  - `Service` atau `SoftwareApplication` untuk produk (nama, deskripsi, `areaServed: Indonesia`, `provider: Naluris`, kategori layanan kesehatan/integrasi data).
+  - `Organization` (XGATE, logo, kontak, URL).
+  - `Service` atau `SoftwareApplication` untuk produk (nama, deskripsi, `areaServed: Indonesia`, `provider: XGATE`, kategori layanan kesehatan/integrasi data).
   - `FAQPage` dari data FAQ (harus identik dengan teks yang terlihat).
   - `BreadcrumbList` untuk halaman pendukung.
   - Validasi semua dengan Rich Results Test / Schema validator. **Jangan** menambahkan `aggregateRating` atau `review`.

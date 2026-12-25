@@ -4,8 +4,8 @@ import type { ImageName } from "@/content/images.generated";
 
 /**
  * Copy halaman utama. Ubah teks di sini, bukan di komponen.
- * Acuan: docs/XGATE-BRIEF.md. XGATE adalah SOLUSI (XGATE Gateway + layanan Naluris),
- * bukan tim atau perusahaan. "Kami" = Naluris. Orang yang mengerjakan = engineer Naluris.
+ * Acuan: docs/XGATE-BRIEF.md. XGATE adalah SOLUSI (XGATE Gateway + layanan),
+ * berdiri sendiri tanpa brand induk. Pakai "kami" untuk penyedia, bukan "Tim XGATE".
  * Tidak ada angka statistik: belum ada data pelanggan yang bisa dirujuk (R-17).
  */
 
@@ -264,7 +264,7 @@ export const contact = {
   },
   waMessage: (f: Record<string, string>) =>
     [
-      `Halo ${site.parentBrand}, saya ingin menjadwalkan cek kepatuhan SATUSEHAT dengan ${site.productName}.`,
+      `Halo ${site.productName}, saya ingin menjadwalkan cek kepatuhan SATUSEHAT.`,
       "",
       `Nama: ${f.name}`,
       `Jabatan: ${f.role}`,

@@ -2,7 +2,7 @@ import { site } from "@/config/site";
 
 /**
  * Teks kebijakan privasi & syarat penggunaan (ringkas).
- * TODO(verifikasi): tinjau oleh penasihat hukum Naluris sebelum produksi.
+ * TODO(verifikasi): tinjau oleh penasihat hukum sebelum produksi.
  */
 export const legalUpdated = "8 Desember 2026";
 
@@ -10,7 +10,7 @@ type Block = { heading: string; body: string[] };
 
 export const privacy: { title: string; description: string; intro: string; sections: Block[] } = {
   title: "Kebijakan Privasi",
-  description: `Cara ${site.parentBrand} mengumpulkan, memakai, dan melindungi data yang Anda isi di formulir situs ${site.productName}.`,
+  description: `Cara ${site.productName} mengumpulkan, memakai, dan melindungi data yang Anda isi di formulir situs ini.`,
   intro: `Kebijakan ini menjelaskan data apa yang kami kumpulkan melalui situs ${site.productName}, untuk apa data itu dipakai, dan hak Anda atas data tersebut, sesuai Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP).`,
   sections: [
     {
@@ -63,8 +63,8 @@ export const privacy: { title: string; description: string; intro: string; secti
 
 export const terms: { title: string; description: string; intro: string; sections: Block[] } = {
   title: "Syarat & Ketentuan",
-  description: `Syarat penggunaan situs ${site.productName} oleh ${site.parentBrand}.`,
-  intro: `Dengan memakai situs ini, Anda menyetujui ketentuan berikut. Situs ini adalah situs informasi solusi ${site.productName} milik ${site.parentBrand}.`,
+  description: `Syarat penggunaan situs ${site.productName}.`,
+  intro: `Dengan memakai situs ini, Anda menyetujui ketentuan berikut. Situs ini adalah situs informasi solusi integrasi SATUSEHAT ${site.productName}.`,
   sections: [
     {
       heading: "Isi situs",
@@ -76,7 +76,7 @@ export const terms: { title: string; description: string; intro: string; section
     {
       heading: "Merek",
       body: [
-        `${site.productName} adalah produk ${site.parentBrand} dan bukan bagian dari Kementerian Kesehatan Republik Indonesia. SATUSEHAT adalah platform milik Kementerian Kesehatan RI. Penyebutan SATUSEHAT di situs ini hanya untuk menjelaskan fungsi integrasi.`,
+        `${site.productName} bukan bagian dari Kementerian Kesehatan Republik Indonesia. SATUSEHAT adalah platform milik Kementerian Kesehatan RI. Penyebutan SATUSEHAT di situs ini hanya untuk menjelaskan fungsi integrasi.`,
       ],
     },
     {
@@ -103,7 +103,11 @@ export const thanks = {
   stepsTitle: "Langkah berikutnya",
   steps: [
     { code: "1", title: "Kami menghubungi Anda", text: "Lewat WhatsApp, untuk menyepakati jadwal 30 menit." },
-    { code: "2", title: "Cek kepatuhan bersama", text: "Kita lihat posisi kepatuhan SATUSEHAT fasilitas Anda saat ini." },
+    {
+      code: "2",
+      title: "Cek kepatuhan bersama",
+      text: "Kita lihat posisi kepatuhan SATUSEHAT fasilitas Anda saat ini.",
+    },
     {
       code: "3",
       title: "Anda menerima ringkasan",

@@ -6,17 +6,17 @@
 
 ## 1. Definisi
 
-> **XGATE adalah solusi integrasi SATUSEHAT dari Naluris untuk fasilitas pelayanan kesehatan. XGATE membuat seluruh data dari SIMRS yang sudah dipakai faskes terkirim otomatis dan lengkap ke Platform SATUSEHAT, tanpa harus mengganti SIMRS.**
+> **XGATE adalah solusi integrasi SATUSEHAT untuk fasilitas pelayanan kesehatan. XGATE membuat seluruh data dari SIMRS yang sudah dipakai faskes terkirim otomatis dan lengkap ke Platform SATUSEHAT, tanpa harus mengganti SIMRS.**
 
-- XGATE disebut sebagai **solusi integrasi SATUSEHAT**: gabungan software milik Naluris dan layanan untuk memasang serta menjaganya tetap berjalan.
+- XGATE disebut sebagai **solusi integrasi SATUSEHAT**: gabungan software dan layanan untuk memasang serta menjaganya tetap berjalan.
 - Penulisan nama selalu **XGATE**.
-- XGATE adalah lini solusi di bawah **Naluris**, perusahaan teknologi informasi (pengembangan software dan solusi IT).
+- XGATE berdiri sendiri, tanpa brand induk.
 
 ## 2. Komponen XGATE
 
 | Komponen | Isi | Kepemilikan |
 | --- | --- | --- |
-| **XGATE Gateway** | Software yang membaca data dari SIMRS faskes, merapikannya sesuai standar nasional, mengirimkannya ke SATUSEHAT, mencoba ulang jika gagal, dan menampilkan dashboard kepatuhan | Milik Naluris. Faskes mendapat hak pakai selama berlangganan |
+| **XGATE Gateway** | Software yang membaca data dari SIMRS faskes, merapikannya sesuai standar nasional, mengirimkannya ke SATUSEHAT, mencoba ulang jika gagal, dan menampilkan dashboard kepatuhan | Milik XGATE. Faskes mendapat hak pakai selama berlangganan |
 | **Layanan XGATE** | Audit, implementasi (penyesuaian dengan SIMRS faskes, pencocokan data ke kode standar, uji coba, berjalan bertahap, pelatihan), serta layanan pemeliharaan bulanan | Pekerjaan khusus faskes (konfigurasi, hasil pencocokan data) menjadi milik faskes |
 
 **Yang dibeli faskes adalah hasil:** seluruh data terkirim lengkap ke SATUSEHAT setiap hari, tanpa input dobel, dan tanpa mengganti SIMRS.
@@ -57,19 +57,19 @@
 
 **Cakupan:** seluruh data pelayanan yang diwajibkan SATUSEHAT dari semua jenis layanan faskes. Data yang membutuhkan sistem pendukung khusus di faskes (misalnya radiologi yang memerlukan sistem pencitraan) dikerjakan bertahap sesuai kesiapan faskes.
 
-**Lokasi pemasangan:** XGATE Gateway direkomendasikan dipasang di server milik faskes. Jika faskes belum memiliki server, Naluris menyediakan server yang dipasang di faskes atau di VPS. Lokasi server adalah informasi teknis, bukan poin keunggulan, jadi tidak ditonjolkan di materi pemasaran.
+**Lokasi pemasangan:** XGATE Gateway direkomendasikan dipasang di server milik faskes. Jika faskes belum memiliki server, XGATE menyediakan server yang dipasang di faskes atau di VPS. Lokasi server adalah informasi teknis, bukan poin keunggulan, jadi tidak ditonjolkan di materi pemasaran.
 
 **Keamanan:**
 - Data pasien hanya diproses untuk dikirim ke SATUSEHAT, tidak dipakai untuk keperluan lain.
 - Akses ke database SIMRS hanya baca, melalui jalur aman, dan tercatat.
-- Hak dan kewajiban tertuang dalam perjanjian pemrosesan data sesuai UU Pelindungan Data Pribadi, dengan faskes sebagai pengendali data dan Naluris sebagai pemroses data.
+- Hak dan kewajiban tertuang dalam perjanjian pemrosesan data sesuai UU Pelindungan Data Pribadi, dengan faskes sebagai pengendali data dan XGATE sebagai pemroses data.
 
 ## 7. Pembagian peran
 
 | Pihak | Peran |
 | --- | --- |
 | **Faskes** | Pemilik data dan sistem. **Memantau kepatuhan sendiri melalui dashboard XGATE**, dan memperbaiki data yang belum lengkap di SIMRS (misalnya NIK pasien kosong, diagnosis belum berkode). Hanya faskes yang mengubah data rekam medisnya |
-| **Naluris** | Menyediakan dan memelihara XGATE Gateway: memastikan sistem berjalan, menangani gangguan teknis, menyesuaikan sistem saat aturan SATUSEHAT berubah, dan membantu pencocokan data baru (selama berlangganan pemeliharaan) |
+| **XGATE** | Menyediakan dan memelihara XGATE Gateway: memastikan sistem berjalan, menangani gangguan teknis, menyesuaikan sistem saat aturan SATUSEHAT berubah, dan membantu pencocokan data baru (selama berlangganan pemeliharaan) |
 
 Dashboard menunjukkan dengan jelas data mana yang belum lengkap dan penyebabnya, sehingga faskes memegang kendali atas kepatuhannya sendiri.
 
@@ -80,14 +80,14 @@ Dashboard menunjukkan dengan jelas data mana yang belum lengkap dan penyebabnya,
 - **Tanpa input dobel.** Staf tidak perlu lagi mengetik ulang ke aplikasi lain.
 - **Kendali di tangan faskes.** Dashboard kepatuhan dan daftar data yang belum lengkap beserta alasannya.
 - **Hanya membaca data, dari database replika.** XGATE Gateway membaca dari salinan database SIMRS, bukan database utama, dan tidak pernah mengubah atau menghapus data di SIMRS.
-- **Ditangani langsung oleh engineer berpengalaman** dari Naluris.
+- **Ditangani langsung oleh engineer berpengalaman.**
 
-## 9. Batasan dan hubungan dengan Naluris
+## 9. Batasan
 
 - **XGATE bukan SIMRS.** XGATE tidak menggantikan sistem yang sudah dipakai faskes, tetapi menghubungkannya ke SATUSEHAT.
-- **Jika faskes membutuhkan SIMRS baru** yang terintegrasi SATUSEHAT, kebutuhan itu dilayani oleh **layanan pengembangan software Naluris**, bukan oleh XGATE. Naluris tidak merujuk ke vendor lain atau SIMRS open source.
+- **Jika faskes membutuhkan SIMRS baru** yang terintegrasi SATUSEHAT, kebutuhan itu dilayani sebagai **proyek terpisah**, di luar solusi XGATE. Faskes tidak dirujuk ke vendor lain atau SIMRS open source.
 - **XGATE bukan produk resmi Kementerian Kesehatan.** SATUSEHAT hanya disebut sebagai keterangan ("integrasi SATUSEHAT"), tidak dipakai sebagai nama produk atau logo.
-- Layanan lain di luar integrasi SATUSEHAT (misalnya integrasi sistem lain atau migrasi data) ditangani sebagai proyek terpisah oleh Naluris.
+- Layanan lain di luar integrasi SATUSEHAT (misalnya integrasi sistem lain atau migrasi data) ditangani sebagai proyek terpisah.
 
 ## 10. Model bisnis dan arah perkembangan
 
@@ -95,7 +95,7 @@ Dashboard menunjukkan dengan jelas data mana yang belum lengkap dan penyebabnya,
 1. Implementasi (sekali bayar per faskes).
 2. Layanan pemeliharaan bulanan (pendapatan berulang, termasuk hak pakai XGATE Gateway).
 3. Audit berbayar (opsional).
-4. Proyek tambahan dari faskes yang sama (melalui Naluris), misalnya pengembangan SIMRS.
+4. Proyek tambahan dari faskes yang sama, misalnya pengembangan SIMRS.
 
 **Tahapan:**
 | Tahap | Kondisi | Fokus |
@@ -114,4 +114,4 @@ Nama XGATE tetap sama di semua tahap. Yang berubah hanya porsi produk dan layana
 
 ## 12. Ringkasan satu paragraf
 
-> XGATE adalah solusi integrasi SATUSEHAT dari Naluris. XGATE menghubungkan SIMRS yang sudah dipakai faskes ke SATUSEHAT, sehingga seluruh data terkirim otomatis dan lengkap setiap hari, tanpa input dobel dan tanpa ganti SIMRS. Faskes memantau kepatuhannya sendiri melalui satu dashboard, sementara Naluris menyediakan dan memelihara sistemnya.
+> XGATE adalah solusi integrasi SATUSEHAT untuk fasilitas pelayanan kesehatan. XGATE menghubungkan SIMRS yang sudah dipakai faskes ke SATUSEHAT, sehingga seluruh data terkirim otomatis dan lengkap setiap hari, tanpa input dobel dan tanpa ganti SIMRS. Faskes memantau kepatuhannya sendiri melalui satu dashboard, sementara penyediaan dan pemeliharaan sistemnya kami tangani.

@@ -13,7 +13,7 @@ export const faq = {
   items: [
     {
       q: "Apa itu XGATE?",
-      a: "XGATE adalah solusi integrasi SATUSEHAT dari Naluris. Isinya dua: XGATE Gateway, software yang membaca data dari SIMRS, merapikannya sesuai standar nasional, lalu mengirimkannya ke SATUSEHAT, serta layanan untuk memasang dan memeliharanya.",
+      a: "XGATE adalah solusi integrasi SATUSEHAT untuk fasilitas kesehatan. Isinya dua: XGATE Gateway, software yang membaca data dari SIMRS, merapikannya sesuai standar nasional, lalu mengirimkannya ke SATUSEHAT, serta layanan untuk memasang dan memeliharanya.",
     },
     {
       q: "Apa bedanya dengan bridging SATUSEHAT biasa?",
@@ -41,7 +41,7 @@ export const faq = {
     },
     {
       q: "Kalau ada data yang gagal terkirim, siapa yang memperbaiki?",
-      a: "Jika penyebabnya gangguan, sistem mencoba mengirim ulang secara otomatis, dan gangguan teknis ditangani Naluris. Jika penyebabnya data di SIMRS belum lengkap, misalnya NIK pasien kosong, data tersebut tampil di dashboard beserta alasannya agar petugas Anda bisa melengkapinya. Hanya faskes yang mengubah data rekam medisnya.",
+      a: "Jika penyebabnya gangguan, sistem mencoba mengirim ulang secara otomatis, dan gangguan teknis kami tangani. Jika penyebabnya data di SIMRS belum lengkap, misalnya NIK pasien kosong, data tersebut tampil di dashboard beserta alasannya agar petugas Anda bisa melengkapinya. Hanya faskes yang mengubah data rekam medisnya.",
     },
     {
       q: "Bagaimana jika aturan SATUSEHAT berubah?",
@@ -57,11 +57,11 @@ export const faq = {
     },
     {
       q: "Apakah XGATE produk resmi Kementerian Kesehatan?",
-      a: "Bukan. XGATE adalah solusi dari Naluris yang terhubung ke Platform SATUSEHAT milik Kementerian Kesehatan RI.",
+      a: "Bukan. XGATE adalah solusi integrasi independen yang terhubung ke Platform SATUSEHAT milik Kementerian Kesehatan RI.",
     },
     {
       q: "Bagaimana jika kami membutuhkan SIMRS baru?",
-      a: "XGATE tidak menggantikan SIMRS. Jika fasilitas Anda memang membutuhkan SIMRS baru yang terintegrasi SATUSEHAT, kebutuhan itu dilayani oleh layanan pengembangan software Naluris.",
+      a: "XGATE tidak menggantikan SIMRS. Jika fasilitas Anda memang membutuhkan SIMRS baru yang terintegrasi SATUSEHAT, kebutuhan itu kami layani sebagai proyek terpisah.",
     },
   ],
 } as const;

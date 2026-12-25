@@ -23,7 +23,7 @@ const jakarta = Plus_Jakarta_Sans({
 
 const title = `Solusi Integrasi SATUSEHAT tanpa Ganti SIMRS | ${site.productName}`;
 const description =
-  "XGATE adalah solusi integrasi SATUSEHAT dari Naluris. Data dari SIMRS yang sudah dipakai terkirim otomatis dan lengkap, tanpa ganti SIMRS dan tanpa input dobel, dengan dashboard kepatuhan. Cek kepatuhan gratis.";
+  "XGATE adalah solusi integrasi SATUSEHAT untuk rumah sakit dan klinik. Data dari SIMRS yang sudah dipakai terkirim otomatis dan lengkap, tanpa ganti SIMRS dan tanpa input dobel, dengan dashboard kepatuhan. Cek kepatuhan gratis.";
 
 export const metadata: Metadata = {
   // Dengan garis miring akhir agar URL relatif (mis. OG image) tetap di bawah basePath.
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   title: { default: title, template: `%s | ${site.productName}` },
   description,
   applicationName: site.productName,
-  authors: [{ name: site.parentBrand, url: site.parentUrl }],
+  authors: [{ name: site.productName, url: site.url }],
   keywords: [
     "integrasi SATUSEHAT",
     "bridging SATUSEHAT",
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: site.locale,
     url: absoluteUrl("/"),
-    siteName: `${site.productName} oleh ${site.parentBrand}`,
+    siteName: site.productName,
     title,
     description,
   },

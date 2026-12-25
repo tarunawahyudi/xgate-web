@@ -5,7 +5,6 @@
  */
 export const site = {
   productName: "XGATE",
-  parentBrand: "Naluris",
   tagline: "Solusi integrasi SATUSEHAT tanpa ganti SIMRS",
   /** URL kanonik produksi. Bisa ditimpa env NEXT_PUBLIC_SITE_URL (mis. untuk preview Vercel). */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://xgate.id",
@@ -33,7 +32,6 @@ export const site = {
     /** TODO(foto asli founder): kosong = placeholder siluet bergaya brand */
     photo: "",
   },
-  parentUrl: "https://naluris.com",
   /** TODO(isi): kode verifikasi Search Console & Bing Webmaster */
   googleSiteVerification: "",
   bingSiteVerification: "",

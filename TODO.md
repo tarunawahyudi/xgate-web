@@ -6,6 +6,7 @@ Semua `TODO(isi)` dan `TODO(verifikasi)` dikumpulkan di sini (SPEC 15.3). Hampir
 
 - [ ] `site.whatsappNumber`: nomor WhatsApp asli, format `62xxxxxxxxxx`. Saat ini placeholder `62XXXXXXXXXXX`, jadi semua tombol WA dan fallback form belum berfungsi.
 - [ ] TODO(verifikasi) `site.address`: pastikan ejaan "Penggarahan, Jakarta Selatan" (tampil di footer).
+- [ ] TODO(isi) Nama badan hukum pengelola situs untuk Kebijakan Privasi dan Syarat & Ketentuan. Sekarang hanya tertulis "XGATE".
 - [ ] TODO(verifikasi) Kebijakan Privasi dan Syarat & Ketentuan (`src/content/legal.ts`): tinjau oleh penasihat hukum. Teks merujuk UU 27/2022 (PDP) dan ditulis netral, tetapi belum diperiksa ahli hukum.
 - [ ] TODO(verifikasi) Poin sanksi 2026 di section Regulasi (`src/content/regulation.ts`): belum ditautkan ke surat resmi penjatuhan sanksi. Sekarang dasar hukumnya ditautkan ke Permenkes 24/2022 Pasal 42 (PDF JDIH Kemenkes). Tambahkan tautan surat/edaran resmi bila sudah ada, atau lunakkan kalimatnya.
 - [ ] Domain dan URL: pasang `xgate.id` di proyek Vercel dan pastikan kotak masuk `halo@xgate.id` aktif.
@@ -28,7 +29,6 @@ Semua `TODO(isi)` dan `TODO(verifikasi)` dikumpulkan di sini (SPEC 15.3). Hampir
 
 - [ ] Tombol utama memakai biru `#1F4FD8` (brand-700), bukan biru logo `#2F6BF5`: teks putih di atas biru logo hanya 4.6:1, tipis di batas WCAG AA. Biru logo tetap dipakai di logo dan ikon.
 - [ ] Konfirmasi isi layanan yang ditulis ulang di `src/content/landing.ts`: hasil akhir Tahap 1 (laporan audit, tabel pemetaan kode, berita acara go-live), pemetaan KFA/LOINC, dan klaim "data tidak disimpan di server kami".
-- [ ] `parentBrand` masih "Naluris" (footer, Syarat & Ketentuan, copyright). Ubah di `src/config/site.ts` bila XGATE berdiri sendiri.
 - [ ] FAQ ke-10 ("bridging") ditambahkan di luar SPEC 7 untuk menangkap kata kunci "bridging SATUSEHAT". Hapus dari `src/content/faq.ts` bila tidak diinginkan.
 - [ ] Foto stok dari Unsplash (4 foto, lihat `public/images/CREDITS.md`). Ganti dengan foto asli fasilitas mitra bila sudah ada izin.
 

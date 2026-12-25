@@ -1,4 +1,4 @@
-# XGATE oleh Naluris: landing page
+# XGATE: landing page
 
 Landing page integrasi SIMRS ke SATUSEHAT. Next.js 16 (App Router), TypeScript strict, Tailwind v4, diekspor statis (`out/`) dan siap dideploy ke Vercel.
 
